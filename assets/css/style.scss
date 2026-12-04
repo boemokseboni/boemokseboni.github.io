@@ -1107,12 +1107,14 @@ body {
   display: none;
 }
 
-/* ---------- Home: About text with photo ---------- */
+/* ---------- Home: About text with photo ----------
+   On laptops the photo stretches to the height of the About text
+   (between 28rem and 38rem tall), trimming a little off the sides if needed. */
 .about-grid {
   display: grid;
-  grid-template-columns: minmax(0, 50rem) 18rem;
+  grid-template-columns: minmax(0, 1fr) 24rem;
   gap: 3rem;
-  align-items: start;
+  align-items: stretch;
 }
 
 .about-text h2 {
@@ -1120,11 +1122,22 @@ body {
 }
 
 .about-photo {
-  width: 100%;
-  height: auto;
-  margin-top: 0.5rem;
+  position: relative;
+  align-self: stretch;
+  min-height: 28rem;
+  max-height: 38rem;
+  overflow: hidden;
   border-radius: 14px;
   box-shadow: 0 6px 20px rgba(47, 58, 69, 0.18);
+}
+
+.about-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
 }
 
 /* tablets and phones: photo above the text, smaller */
@@ -1135,7 +1148,9 @@ body {
   }
   .about-photo {
     order: -1;
-    max-width: 13rem;
+    width: 13rem;
+    min-height: 0;
     margin: 0 auto;
+    aspect-ratio: 3 / 4;
   }
 }

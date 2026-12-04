@@ -10,7 +10,7 @@ layout: default
 <p>My work sits at the intersection of data and the fields I care most about: investment, finance, supply chain, and economics. I build analyses end to end, collecting and preparing raw data with Python, testing it with rigorous statistical and machine learning methods, and distilling the results into clear recommendations that decision-makers can act on.</p>
 <p>Lately, I’ve been deepening my skills in open-source intelligence (OSINT). This site is a record of my work so far and a preview of what I intend to build next.</p>
 </div>
-<img class="about-photo" src="{{ '/assets/images/boemo-seboni.jpg' | relative_url }}" alt="Boemo Seboni in cap and gown at his 2025 graduation from Saint Joseph's University, holding his diploma" width="600" height="800">
+<div class="about-photo"><img src="{{ '/assets/images/boemo-seboni.jpg' | relative_url }}" alt="Boemo Seboni in cap and gown at his 2025 graduation from Saint Joseph's University, holding his diploma" width="600" height="800"></div>
 </div>
 
 <div class="core-skills">
