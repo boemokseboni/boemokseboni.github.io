@@ -1,10 +1,3 @@
-<div class="contact-row">
-<a class="contact-link" href="https://www.linkedin.com/in/boemoseboni/" target="_blank" rel="noopener">LinkedIn</a> <a class="contact-link" href="mailto:boemokseboni@gmail.com">Email</a> <a class="contact-link" href="https://github.com/boemokseboni" target="_blank" rel="noopener">GitHub</a> <a class="contact-link" href="https://public.tableau.com/app/profile/boemo.seboni/vizzes" target="_blank" rel="noopener">Tableau Public</a>
-<a class="contact-link" href="Boemo_Seboni_Resume.pdf" target="_blank" rel="noopener">Resume</a>
-</div>
-
----
-
 ## About
 
 I'm an analyst completing a Master of Science in Business Intelligence & Analytics at Saint Joseph's University (May 2027), where I also earned my bachelor's degree in Business Intelligence & Analytics and Machine Learning for Business Applications. 

@@ -1,0 +1,11 @@
+# Links shown in the navigation bar, in order.
+# For now these jump to sections on the home page.
+# In step 2, when Projects, Dashboards and Skills get their own pages,
+# only this file changes.
+
+- title: About
+  url: /#about
+- title: Skills
+  url: /#skills
+- title: Projects
+  url: /#projects
