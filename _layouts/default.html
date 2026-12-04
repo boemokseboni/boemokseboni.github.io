@@ -136,53 +136,93 @@
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
       })();
 
-      /* ---- Tableau embeds: fit fixed-size dashboards to the available width ----
-         Dashboards with a fixed size (e.g. 1369 x 1290) are shown at full size when
-         there's room, and scaled down proportionally when there isn't. Phones get
-         Tableau's own phone layout instead. */
+      /* ---- Tableau embeds: fit every dashboard to the page ----
+         Works out each dashboard's natural width (from its Fixed size in Tableau,
+         or, for Automatic dashboards and stories, from how far its content reaches),
+         then shows it at full size when there's room, or scales it down
+         proportionally when there isn't. The frame always hugs the dashboard, so
+         there's no white space around it. Phones get Tableau's own phone layout.
+         Override for a single embed: add data-natural-width="1700" (and optionally
+         data-natural-height="900") to its <tableau-viz> tag. */
       (function () {
         var vizzes = document.querySelectorAll('tableau-viz');
         if (!vizzes.length) return;
+        var TOOLBAR = 27;   /* height of Tableau's toolbar under the dashboard */
+
         function fit(viz) {
           var frame = viz.parentElement;
-          if (!viz.dataset.fixedW) return;
-          var size = { width: +viz.dataset.fixedW, height: +viz.dataset.fixedH + 27 };   /* + toolbar */
-          if (window.innerWidth < 760) {            /* phone: hand back to Tableau's phone layout */
+          if (!viz.dataset.natW) return;
+          var w = +viz.dataset.natW, h = +viz.dataset.natH;
+
+          /* reset, then measure how much room the page offers */
+          frame.style.width = ''; frame.style.marginLeft = ''; frame.style.height = '';
+          if (window.innerWidth < 760) {            /* phone: Tableau's phone layout */
             viz.setAttribute('width', viz.dataset.origW);
             viz.setAttribute('height', viz.dataset.origH);
-            viz.style.transform = ''; viz.style.width = ''; viz.style.height = ''; viz.style.marginLeft = '';
-            frame.style.height = '';
+            viz.style.transform = ''; viz.style.width = ''; viz.style.height = '';
             return;
           }
-          viz.setAttribute('width', size.width);
-          viz.setAttribute('height', size.height);
           var avail = frame.clientWidth;
-          var scale = Math.min(1, avail / size.width);
-          viz.style.width = size.width + 'px';
-          viz.style.height = size.height + 'px';
+          var scale = Math.min(1, avail / w);
+          viz.setAttribute('width', w);
+          viz.setAttribute('height', h);
+          viz.style.width = w + 'px';
+          viz.style.height = h + 'px';
           viz.style.transformOrigin = '0 0';
           viz.style.transform = scale < 1 ? 'scale(' + scale + ')' : '';
-          viz.style.marginLeft = scale < 1 ? '0' : ((avail - size.width) / 2) + 'px';
-          frame.style.height = Math.ceil(size.height * scale) + 'px';
+          /* shrink the frame to exactly the dashboard's (scaled) size, centered */
+          var shown = Math.floor(w * scale);
+          frame.style.width = shown + 'px';
+          frame.style.marginLeft = 'calc(50% - ' + (shown / 2) + 'px)';
+          frame.style.height = Math.ceil(h * scale) + 'px';
         }
+
+        function measure(viz) {
+          if (!viz.dataset.origH) {
+            viz.dataset.origW = viz.getAttribute('width');
+            viz.dataset.origH = +viz.getAttribute('height') || 820;
+          }
+          var origH = +viz.dataset.origH;
+          /* 1. manual override */
+          if (viz.dataset.naturalWidth) {
+            viz.dataset.natW = viz.dataset.naturalWidth;
+            viz.dataset.natH = viz.dataset.naturalHeight || origH;
+            return;
+          }
+          var sheet = viz.workbook.activeSheet;
+          var size = sheet.size;
+          /* 2. Fixed-size dashboard */
+          if (size && size.behavior === 'exactly' && size.maxSize && size.maxSize.width) {
+            viz.dataset.natW = size.maxSize.width;
+            viz.dataset.natH = size.maxSize.height + TOOLBAR;
+            return;
+          }
+          /* 3. Automatic dashboard or story: measure how far the content reaches */
+          var dash = sheet.sheetType === 'story' ? sheet.activeStoryPoint.containedSheet : sheet;
+          var right = 0;
+          (dash.objects || []).forEach(function (o) {
+            if (o.size && o.position) right = Math.max(right, o.position.x + o.size.width);
+          });
+          if (right > viz.parentElement.clientWidth) {
+            viz.dataset.natW = Math.ceil(right + 16);
+            viz.dataset.natH = origH;
+          }
+        }
+
         vizzes.forEach(function (viz) {
           viz.addEventListener('firstinteractive', function () {
-            try {
-              var s = viz.workbook.activeSheet.size;
-              if (s && s.behavior === 'exactly' && s.maxSize && s.maxSize.width) {
-                viz.dataset.origW = viz.getAttribute('width');
-                viz.dataset.origH = viz.getAttribute('height');
-                viz.dataset.fixedW = s.maxSize.width;
-                viz.dataset.fixedH = s.maxSize.height;
-                fit(viz);
-              }
-            } catch (err) { /* leave it at its default size */ }
+            try { measure(viz); fit(viz); } catch (err) { /* leave it at its default size */ }
           });
         });
         var t;
         window.addEventListener('resize', function () {
           clearTimeout(t);
-          t = setTimeout(function () { vizzes.forEach(fit); }, 150);
+          t = setTimeout(function () {
+            vizzes.forEach(function (viz) {
+              if (!viz.dataset.natW && viz.dataset.origH) { try { measure(viz); } catch (e) {} }
+              fit(viz);
+            });
+          }, 150);
         });
       })();
     </script>

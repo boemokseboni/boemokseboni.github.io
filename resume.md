@@ -6,6 +6,9 @@ permalink: /resume/
 ---
 
 <div class="resume-actions">
+  <nav class="cv-jump" aria-label="Resume sections">
+    <a href="#education">Education</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#leadership">Leadership</a>
+  </nav>
   <a class="cta-dark" href="{{ '/Boemo_Seboni_Resume.pdf' | relative_url }}" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf-fill"></i> Open PDF</a>
 </div>
 
@@ -18,16 +21,16 @@ permalink: /resume/
     <p>Philadelphia, PA · <a href="mailto:boemokseboni@gmail.com">boemokseboni@gmail.com</a> · <a href="https://www.linkedin.com/in/boemoseboni/" target="_blank" rel="noopener">LinkedIn</a></p>
   </header>
 
-  <h2 class="cv-h">Summary</h2>
+  <h2 class="cv-h" id="summary">Summary</h2>
   <p>M.S. in Business Intelligence & Analytics candidate with hands-on experience designing KPI frameworks, building executive-facing dashboards, and consolidating complex datasets into actionable insights using Python, R, SAS, Tableau, and Power BI. Proven ability to manage end-to-end analytics projects from data engineering and cleaning to final stakeholder delivery within fast-paced, cross-functional environments. Interested in applying analytical expertise within finance, investment, operations or supply chain environments.</p>
 
-  <h2 class="cv-h">Education</h2>
+  <h2 class="cv-h" id="education">Education</h2>
   <div class="cv-row"><span><b>Master of Science</b>, Business Intelligence & Analytics, Saint Joseph's University, Philadelphia, PA · <b>GPA:</b> 3.62/4.0</span><span class="cv-date">May 2027</span></div>
   <div class="cv-row"><span><b>Bachelor of Science</b>, Business Administration, Saint Joseph's University, Philadelphia, PA</span><span class="cv-date">May 2025</span></div>
   <p class="cv-sub"><b>Major:</b> Business Intelligence & Analytics and Machine Learning/Artificial Intelligence for Business Applications</p>
   <div class="cv-row"><span><b>IEB National Senior Certificate</b>, Kingswood College, South Africa</span><span class="cv-date">Nov 2019</span></div>
 
-  <h2 class="cv-h">Technical Skills</h2>
+  <h2 class="cv-h" id="skills">Technical Skills</h2>
   <dl class="cv-skills">
     <dt>Methodologies</dt><dd>Exploratory Data Analysis, KPI Reporting, Predictive Modeling, Data Validation, Time Series Analysis, Statistical Research Methods, Data Manipulation, Strategic Analysis</dd>
     <dt>Reporting & Visualization</dt><dd>Tableau, Excel (Power Query, Solver, PivotTables, Macros), Power BI, PowerPoint</dd>
@@ -35,7 +38,7 @@ permalink: /resume/
     <dt>Databases</dt><dd>Snowflake, MS Access</dd>
   </dl>
 
-  <h2 class="cv-h">Work Experience</h2>
+  <h2 class="cv-h" id="experience">Work Experience</h2>
 
   <div class="cv-row"><span><b>Graduate Assistant</b> | Saint Joseph's University, Philadelphia, PA</span><span class="cv-date">Aug 2026 – Present</span></div>
   <ul>
@@ -77,7 +80,7 @@ permalink: /resume/
     <li>Assisted the Public Relations team with PR activities and events, and job-shadowed the Head of Public Relations.</li>
   </ul>
 
-  <h2 class="cv-h">Projects</h2>
+  <h2 class="cv-h" id="projects">Projects</h2>
 
   <div class="cv-row"><span><b><a href="{{ '/projects/#botswana-exports' | relative_url }}">Botswana Export Diversification Analysis</a></b> – Predictive Modeling & Economic Analysis</span><span class="cv-date">Aug 2026</span></div>
   <ul>
@@ -151,14 +154,14 @@ permalink: /resume/
     <li>Built visualizations tracking top artists, songs, and genres over time.</li>
   </ul>
 
-  <h2 class="cv-h">Leadership & Involvement</h2>
+  <h2 class="cv-h" id="leadership">Leadership & Involvement</h2>
   <ul class="cv-list-compact">
     <li><span><b>Orientation Leader</b> | Saint Joseph's University</span><span class="cv-date">Jun – Aug 2024</span></li>
     <li><span><b>Executive Board Member</b> | Delta Sigma Pi (professional business fraternity)</span><span class="cv-date">Nov 2023 – May 2025</span></li>
     <li><span><b>Dean's Leadership Program</b> | Saint Joseph's University</span><span class="cv-date">Nov 2022 – Nov 2024</span></li>
   </ul>
 
-  <h2 class="cv-h">Languages</h2>
+  <h2 class="cv-h" id="languages">Languages</h2>
   <p class="cv-sub">English (Fluent) · Setswana (Native) · French (Intermediate) · Zulu (Conversational) · Spanish (Conversational)</p>
 
 </div>

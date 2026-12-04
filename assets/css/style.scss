@@ -467,9 +467,17 @@ html {
 /* ---------- Featured cards (Home + dashboard gallery) ---------- */
 .featured-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  grid-template-columns: repeat(3, 1fr);     /* 3 across on laptops and up */
   gap: 1.25rem;
   margin-top: 1rem;
+}
+
+@media (max-width: 900px) {
+  .featured-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 560px) {
+  .featured-grid { grid-template-columns: 1fr; }
 }
 
 .main-content a.feature-card {
@@ -495,10 +503,10 @@ html {
 .feature-card img {
   width: 100%;
   aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: top;
+  object-fit: contain;          /* show the whole chart/dashboard, no cropping */
+  padding: 0.5rem;
   border-bottom: 1px solid #dde4eb;
-  background-color: #f2f4f6;
+  background-color: #ffffff;
 }
 
 .feature-meta {
@@ -680,14 +688,15 @@ html {
   scroll-margin-top: 4.5rem;
 }
 
-/* dashboards break out of the text column and use up to 88rem (~1400px) */
+/* dashboards break out of the text column and use up to 110rem (~1760px);
+   the script in _layouts/default.html then shrinks the frame to hug the dashboard */
 .viz-frame {
-  width: unquote("min(88rem, calc(100vw - 3rem))");
-  margin: 1rem 0 1rem unquote("calc(50% - min(44rem, 50vw - 1.5rem))");
+  width: unquote("min(110rem, calc(100vw - 3rem))");
+  margin: 1rem 0 1rem unquote("calc(50% - min(55rem, 50vw - 1.5rem))");
   overflow: hidden;
   border: 1px solid #dde4eb;
-  border-radius: 10px;
-  background-color: #ffffff;
+  border-radius: 8px;
+  background-color: transparent;
 }
 
 .viz-frame tableau-viz {
@@ -881,4 +890,57 @@ body {
 /* links that jump to a resume entry shouldn't land under the sticky nav */
 .cv-row {
   scroll-margin-top: 5rem;
+}
+
+/* ---------- Nav bar lines up with the wider content ---------- */
+@media screen and (min-width: 64em) {
+  .nav-inner {
+    max-width: 76rem;
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+}
+
+/* ---------- Resume: page-like width + section jump links ---------- */
+.paper,
+.resume-actions {
+  max-width: 62rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.resume-actions {
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.cv-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  font-size: 0.95rem;
+}
+
+.main-content .cv-jump a {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.main-content .cv-jump a:hover {
+  text-decoration: underline;
+}
+
+.main-content .paper h2.cv-h {
+  scroll-margin-top: 5rem;
+}
+
+.paper > .cv-row {
+  margin-top: 0.9rem;
+}
+
+@media (max-width: 760px) {
+  .resume-actions { justify-content: center; }
+  .cv-jump { justify-content: center; }
 }
