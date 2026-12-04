@@ -29,14 +29,14 @@ permalink: /projects/
     </ul>
 
     <ul class="tags">
-      <li tabindex="0" data-tip="General-purpose programming language widely used for data analysis.">Python</li>
-      <li tabindex="0" data-tip="Python library for loading, cleaning and reshaping tables of data.">pandas</li>
-      <li tabindex="0" data-tip="Python library for pulling text and tables out of PDF files; used here to read official Statistics Botswana reports.">pdfplumber</li>
-      <li tabindex="0" data-tip="Requesting data directly from an online service. Here: the United Nations' global trade database (UN Comtrade).">API data collection</li>
-      <li tabindex="0" data-tip="SAS's cloud analytics platform, used here to train and compare the eight models.">SAS Viya</li>
-      <li tabindex="0" data-tip="Predicting future values from past data, here export values by product category.">Forecasting</li>
-      <li tabindex="0" data-tip="Regression that shrinks weak predictors to zero, keeping only the ones that matter. It was the most accurate model on real 2024–2025 data.">LASSO</li>
-      <li tabindex="0" data-tip="Checking predictions against data the model never saw during training, to test how it performs in the real world.">Out-of-sample validation</li>
+      <li tabindex="0" data-tip="General-purpose programming language widely used for data analysis, automation and machine learning. In this project, it pulled 24 years of trade data from the UN and prepared it for modeling.">Python</li>
+      <li tabindex="0" data-tip="Python library for loading, cleaning and reshaping tables of data. In this project, it built the 2,352-row product-by-year dataset and its lag, growth and volatility features.">pandas</li>
+      <li tabindex="0" data-tip="Python library for pulling text and tables out of PDF files. In this project, it read official Statistics Botswana reports to get the 2024–2025 figures.">pdfplumber</li>
+      <li tabindex="0" data-tip="Requesting data directly from an online service with code. In this project, the source was the United Nations&#x27; global trade database (UN Comtrade).">API Data Collection</li>
+      <li tabindex="0" data-tip="SAS&#x27;s cloud analytics platform for building and comparing models. In this project, all eight models were trained and compared in it.">SAS Viya</li>
+      <li tabindex="0" data-tip="Predicting future values from past data. In this project, it predicted export values for each of 98 product categories.">Forecasting</li>
+      <li tabindex="0" data-tip="Regression that shrinks weak predictors to zero, keeping only the ones that matter. In this project, it was the most accurate model on real 2024–2025 data (2.97% error on total exports).">LASSO</li>
+      <li tabindex="0" data-tip="Checking predictions against data the model never saw during training. In this project, forecasts were checked against official 2024–2025 figures released after the models were built.">Out-of-Sample Validation</li>
     </ul>
 
     <div class="proj-links">
@@ -72,12 +72,12 @@ permalink: /projects/
     </ul>
 
     <ul class="tags">
-      <li tabindex="0" data-tip="Programming language built for statistics and data visualization.">R</li>
-      <li tabindex="0" data-tip="R package for downloading, charting and analyzing financial market data.">quantmod</li>
-      <li tabindex="0" data-tip="Source of historical stock prices, pulled here for Microsoft (MSFT).">Yahoo Finance</li>
-      <li tabindex="0" data-tip="The Federal Reserve Bank of St. Louis's economic database, the source of the U.S. unemployment rate used here.">FRED</li>
-      <li tabindex="0" data-tip="Data recorded over time, analyzed for trends and changes.">Time series</li>
-      <li tabindex="0" data-tip="Averages of the last 20 and 50 trading days, used to smooth out daily noise and show the trend.">Moving averages</li>
+      <li tabindex="0" data-tip="Programming language built for statistics and data visualization. In this project, all data retrieval, analysis and charts were done in R.">R</li>
+      <li tabindex="0" data-tip="R package for downloading, charting and analyzing financial market data. In this project, it pulled stock and economic data with getSymbols() and drew the charts.">quantmod</li>
+      <li tabindex="0" data-tip="Free source of historical stock prices. In this project, it supplied Microsoft (MSFT) prices from 2016 to 2026.">Yahoo Finance</li>
+      <li tabindex="0" data-tip="The Federal Reserve Bank of St. Louis&#x27;s economic database. In this project, it supplied the U.S. unemployment rate.">FRED</li>
+      <li tabindex="0" data-tip="Data recorded over time, analyzed for trends and changes. In this project, daily prices were summarized into yearly and monthly returns.">Time Series</li>
+      <li tabindex="0" data-tip="The average of the last N days&#x27; prices, used to smooth out daily noise and show the trend. In this project, 20- and 50-day averages were added to the price chart.">Moving Averages</li>
     </ul>
 
     <div class="proj-links">
@@ -110,14 +110,14 @@ permalink: /projects/
     </ul>
 
     <ul class="tags">
-      <li tabindex="0" data-tip="General-purpose programming language widely used for data analysis.">Python</li>
-      <li tabindex="0" data-tip="Collecting data automatically from public websites with code, here 187,579 diamond listings.">Web scraping</li>
-      <li tabindex="0" data-tip="Python library for loading, cleaning and reshaping tables of data.">pandas</li>
-      <li tabindex="0" data-tip="SAS's point-and-click statistics software, used here for all the modeling.">JMP</li>
-      <li tabindex="0" data-tip="Analysis of variance: tests whether the average differs across groups, such as country of origin.">ANOVA</li>
-      <li tabindex="0" data-tip="Models how several factors together drive an outcome, here a diamond's price.">Regression</li>
-      <li tabindex="0" data-tip="Principal components analysis: condenses many related variables into a few summary dimensions.">PCA</li>
-      <li tabindex="0" data-tip="Tableau dashboard built from this project's data. See the Dashboards page.">Tableau</li>
+      <li tabindex="0" data-tip="General-purpose programming language widely used for data analysis, automation and machine learning. In this project, it collected and cleaned the diamond listings.">Python</li>
+      <li tabindex="0" data-tip="Collecting data automatically from public websites with code. In this project, it gathered 187,579 diamond listings across 26 variables.">Web Scraping</li>
+      <li tabindex="0" data-tip="Python library for loading, cleaning and reshaping tables of data. In this project, it cleaned and organized the listings before modeling.">pandas</li>
+      <li tabindex="0" data-tip="SAS&#x27;s point-and-click statistics software for exploring data and building models. In this project, all of the statistical modeling was done in JMP.">JMP</li>
+      <li tabindex="0" data-tip="Analysis of variance: tests whether the average differs across several groups. In this project, it tested whether prices differ by country of origin and production method.">ANOVA</li>
+      <li tabindex="0" data-tip="Models how several factors together drive an outcome. In this project, the final pricing model explained 90% of price variation (R² = 0.90).">Regression</li>
+      <li tabindex="0" data-tip="Principal components analysis: condenses many related variables into a few summary dimensions. In this project, it was one of five statistical methods applied in JMP.">PCA</li>
+      <li tabindex="0" data-tip="Software for building interactive dashboards and data visualizations. In this project, the companion dashboard is on the Dashboards page.">Tableau</li>
     </ul>
 
     <div class="proj-links">

@@ -90,16 +90,21 @@
         });
       })();
 
-      /* ---- Skill-pill tooltips: hover (mouse), focus (keyboard), tap (phone) ---- */
+      /* ---- Skill tooltips (anything with data-tip) ----
+         Mouse: shows on hover. Keyboard: shows on Tab focus.
+         Touch: one tap shows it, a second tap (or tapping elsewhere) hides it. */
       (function () {
-        var pills = document.querySelectorAll('.tags li[data-tip]');
-        if (!pills.length) return;
+        var items = document.querySelectorAll('[data-tip]');
+        if (!items.length) return;
         var tip = document.createElement('div');
         tip.className = 'tip';
         tip.setAttribute('role', 'tooltip');
         tip.hidden = true;
         document.body.appendChild(tip);
         var current = null;
+        var lastPointer = 'mouse';
+        document.addEventListener('pointerdown', function (e) { lastPointer = e.pointerType || 'mouse'; }, true);
+
         function show(el) {
           current = el;
           tip.textContent = el.dataset.tip;
@@ -113,18 +118,72 @@
           tip.style.top = y + 'px';
         }
         function hide() { tip.hidden = true; current = null; }
-        pills.forEach(function (el) {
-          el.addEventListener('mouseenter', function () { show(el); });
-          el.addEventListener('mouseleave', hide);
-          el.addEventListener('focus', function () { show(el); });
+
+        items.forEach(function (el) {
+          if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+          el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') show(el); });
+          el.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hide(); });
+          el.addEventListener('focus', function () { if (el.matches(':focus-visible')) show(el); });
           el.addEventListener('blur', hide);
           el.addEventListener('click', function (e) {
             e.stopPropagation();
-            if (current === el) { hide(); } else { show(el); }
+            if (lastPointer === 'mouse') { show(el); return; }   /* mouse click keeps it open */
+            if (current === el) { hide(); } else { show(el); }    /* touch: tap toggles */
           });
         });
         document.addEventListener('click', hide);
         window.addEventListener('scroll', hide, { passive: true });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+      })();
+
+      /* ---- Tableau embeds: fit fixed-size dashboards to the available width ----
+         Dashboards with a fixed size (e.g. 1369 x 1290) are shown at full size when
+         there's room, and scaled down proportionally when there isn't. Phones get
+         Tableau's own phone layout instead. */
+      (function () {
+        var vizzes = document.querySelectorAll('tableau-viz');
+        if (!vizzes.length) return;
+        function fit(viz) {
+          var frame = viz.parentElement;
+          if (!viz.dataset.fixedW) return;
+          var size = { width: +viz.dataset.fixedW, height: +viz.dataset.fixedH + 27 };   /* + toolbar */
+          if (window.innerWidth < 760) {            /* phone: hand back to Tableau's phone layout */
+            viz.setAttribute('width', viz.dataset.origW);
+            viz.setAttribute('height', viz.dataset.origH);
+            viz.style.transform = ''; viz.style.width = ''; viz.style.height = ''; viz.style.marginLeft = '';
+            frame.style.height = '';
+            return;
+          }
+          viz.setAttribute('width', size.width);
+          viz.setAttribute('height', size.height);
+          var avail = frame.clientWidth;
+          var scale = Math.min(1, avail / size.width);
+          viz.style.width = size.width + 'px';
+          viz.style.height = size.height + 'px';
+          viz.style.transformOrigin = '0 0';
+          viz.style.transform = scale < 1 ? 'scale(' + scale + ')' : '';
+          viz.style.marginLeft = scale < 1 ? '0' : ((avail - size.width) / 2) + 'px';
+          frame.style.height = Math.ceil(size.height * scale) + 'px';
+        }
+        vizzes.forEach(function (viz) {
+          viz.addEventListener('firstinteractive', function () {
+            try {
+              var s = viz.workbook.activeSheet.size;
+              if (s && s.behavior === 'exactly' && s.maxSize && s.maxSize.width) {
+                viz.dataset.origW = viz.getAttribute('width');
+                viz.dataset.origH = viz.getAttribute('height');
+                viz.dataset.fixedW = s.maxSize.width;
+                viz.dataset.fixedH = s.maxSize.height;
+                fit(viz);
+              }
+            } catch (err) { /* leave it at its default size */ }
+          });
+        });
+        var t;
+        window.addEventListener('resize', function () {
+          clearTimeout(t);
+          t = setTimeout(function () { vizzes.forEach(fit); }, 150);
+        });
       })();
     </script>
   </body>

@@ -21,7 +21,7 @@ tableau: true
   <h3 class="proj-title">Sound and Capital: One Listener's Data, a Global Market Argument</h3>
   <p>A five-act data story built from eight years and 625,749 minutes of my own music listening. Total listening barely changed, but where the music came from shifted dramatically, and that shift points to a much larger cultural and market story. Use the Act tabs at the top to move through it.</p>
   <div class="viz-frame viz-frame-tall">
-    <tableau-viz src="https://public.tableau.com/views/SoundandCapitalOneListenersDataaGlobalMarketArgument/SoundCapital" toolbar="bottom" hide-tabs width="100%" height="900"></tableau-viz>
+    <tableau-viz src="https://public.tableau.com/views/SoundandCapitalOneListenersDataaGlobalMarketArgument/SoundCapital" toolbar="bottom" hide-tabs width="100%" height="1000"></tableau-viz>
   </div>
   <a class="project-link" href="https://public.tableau.com/app/profile/boemo.seboni/viz/SoundandCapitalOneListenersDataaGlobalMarketArgument/SoundCapital" target="_blank" rel="noopener">↗ Open full screen on Tableau Public</a>
 </section>
