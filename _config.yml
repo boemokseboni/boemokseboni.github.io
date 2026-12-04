@@ -4,3 +4,17 @@ theme: jekyll-theme-cayman
 
 titles_from_headings:
   enabled: false
+
+# Each dashboard is one file in _dashboards/ and gets its own page at /dashboards/<file-name>/
+collections:
+  dashboards:
+    output: true
+    permalink: /dashboards/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: dashboards
+    values:
+      layout: dashboard
+      tableau: true

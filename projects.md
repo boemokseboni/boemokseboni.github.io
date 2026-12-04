@@ -127,7 +127,7 @@ permalink: /projects/
     <div class="proj-links">
       <a class="project-link" href="{{ '/diamond-pricing-analysis/Diamond_Pricing_Report_Seboni.pdf' | relative_url }}" target="_blank" rel="noopener">📄 Report (PDF)</a>
       <a class="project-link" href="https://github.com/boemokseboni/boemokseboni.github.io/blob/main/diamond-pricing-analysis/Diamond_Data_Collection_Seboni.ipynb" target="_blank" rel="noopener">💻 Data Collection Notebook</a>
-      <a class="project-link" href="{{ '/dashboards/#diamonds-dashboard' | relative_url }}">📈 Related Tableau Dashboard</a>
+      <a class="project-link" href="{{ '/dashboards/natural-vs-lab-grown-diamonds/' | relative_url }}">📈 Related Tableau Dashboard</a>
     </div>
 
     <p class="proj-note">Code developed with AI assistance.</p>

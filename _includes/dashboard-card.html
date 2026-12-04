@@ -1,0 +1,9 @@
+{%- comment -%} One thumbnail card. Usage: {% include dashboard-card.html d=doc summary=true %} {%- endcomment -%}
+<a class="dash-card" href="{{ include.d.url | relative_url }}">
+  <span class="dash-thumb"><img src="https://public.tableau.com/thumb/views/{{ include.d.view }}" alt="Preview of the {{ include.d.title | escape }} dashboard" loading="lazy"></span>
+  <span class="dash-card-body">
+    <span class="dash-kicker">{{ include.d.kind }}{% if include.d.when %} · {{ include.d.when }}{% endif %}</span>
+    <span class="dash-card-title">{{ include.d.title }}</span>
+    {% if include.summary %}<span class="dash-card-desc">{{ include.d.summary }}</span>{% endif %}
+  </span>
+</a>

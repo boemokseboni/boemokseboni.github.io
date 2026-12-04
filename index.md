@@ -57,7 +57,7 @@ layout: default
 **Natural vs. Lab-Grown Diamonds.** An interactive look at 119,307 diamond listings: where origin changes the price, and where it changes nothing.
 
 <div>
-<a class="dash-preview" href="{{ '/dashboards/#diamonds-dashboard' | relative_url }}">
+<a class="dash-preview" href="{{ '/dashboards/natural-vs-lab-grown-diamonds/' | relative_url }}">
   <img src="https://public.tableau.com/static/images/Di/Diamond_Pricing_Seboni/NaturalvsLab-Grown/1.png" alt="Preview of the Natural vs. Lab-Grown Diamonds Tableau dashboard" loading="lazy">
   <span class="dash-cta">Explore the live dashboard →</span>
 </a>

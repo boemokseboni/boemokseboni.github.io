@@ -94,7 +94,7 @@ permalink: /resume/
     <li>Applied ANOVA, multiple and stepwise regression, PCA, and logistic regression in JMP; the final model explained 90% of price variation (R² = 0.90), revealing natural and lab-grown diamonds as two distinct markets.</li>
   </ul>
 
-  <div class="cv-row"><span><b><a href="{{ '/dashboards/#sound-and-capital' | relative_url }}">Afrobeats & Amapiano Music Industry Market Analysis</a></b> – Data Storytelling & Market Research</span><span class="cv-date">May 2026</span></div>
+  <div class="cv-row"><span><b><a href="{{ '/dashboards/sound-and-capital/' | relative_url }}">Afrobeats & Amapiano Music Industry Market Analysis</a></b> – Data Storytelling & Market Research</span><span class="cv-date">May 2026</span></div>
   <ul>
     <li>Analyzed 8 years of personal Apple Music listening data in Tableau, tracking artist, genre, and volume trends across 2018–2025, identifying a structural shift in genre consumption from 93% Western majority in 2018 to 81% African consumption.</li>
     <li>Synthesized personal listening patterns with global industry data, including Afrobeats and Amapiano streams and regional revenue trends from 2019 to 2025; built a five-act data narrative connecting individual behavior to an emerging market, and identified a structural undervaluation of Sub-Saharan Africa's music market despite it being one of the fastest-growing.</li>
@@ -107,7 +107,7 @@ permalink: /resume/
     <li>Delivered a two-slide executive deck translating findings into three strategic recommendations, anchored by the insight that the top 20% of stations drove 50.9% of revenue-proxy trip duration.</li>
   </ul>
 
-  <div class="cv-row"><span><b><a href="https://public.tableau.com/app/profile/boemo.seboni/viz/Insurance_Profitability_Risk/NewEraInsuranceProfitability" target="_blank" rel="noopener">New Era Insurance Profitability & Risk Analysis</a></b> – P&L Analysis & Data Visualization</span><span class="cv-date">Apr 2026</span></div>
+  <div class="cv-row"><span><b><a href="{{ '/dashboards/new-era-insurance/' | relative_url }}">New Era Insurance Profitability & Risk Analysis</a></b> – P&L Analysis & Data Visualization</span><span class="cv-date">Apr 2026</span></div>
   <ul>
     <li>Analyzed 500 insurance policies and $512M in total premium to identify profit and loss gaps across account segments, industries, claim size, and geography to pinpoint where the business was making and losing money.</li>
     <li>Found that Specialty Accounts lost money across every industry while Transportation and Hospitality performed the best, with Transportation generating $31M in underwriting profit at a 62% loss ratio; designed an executive-level Tableau dashboard translating results into recommendations on where to grow, cut down, and tighten.</li>

@@ -1,0 +1,43 @@
+---
+layout: default
+---
+{%- comment -%}
+  Page for one dashboard. Everything here comes from the front matter of a file in _dashboards/.
+  The live embed, the "Open on Tableau Public" link and the thumbnails are all built from `view`
+  (Workbook/View, as it appears in the Tableau Public URL).
+{%- endcomment -%}
+{% assign tp = "https://public.tableau.com/app/profile/boemo.seboni/viz/" | append: page.view %}
+
+<nav class="dash-crumb" aria-label="Breadcrumb">
+  <a href="{{ '/dashboards/' | relative_url }}"><i class="bi bi-arrow-left"></i> All dashboards</a>
+</nav>
+
+<ul class="dash-meta">
+  {% if page.kind %}<li><i class="bi bi-mortarboard"></i> {{ page.kind }}</li>{% endif %}
+  {% if page.when %}<li><i class="bi bi-calendar3"></i> {{ page.when }}</li>{% endif %}
+  {% if page.data %}<li><i class="bi bi-database"></i> {{ page.data }}</li>{% endif %}
+</ul>
+
+<p class="dash-tip"><i class="bi bi-hand-index"></i> Live and interactive: {{ page.how | default: "hover, click and filter just as you would on Tableau Public." }}</p>
+
+<div class="viz-frame">
+  <tableau-viz src="https://public.tableau.com/views/{{ page.view }}" toolbar="bottom" hide-tabs width="100%" height="{{ page.height | default: 820 }}"></tableau-viz>
+</div>
+
+<div class="dash-actions">
+  <a class="cta-dark" href="{{ tp }}" target="_blank" rel="noopener">Open full screen on Tableau Public <i class="bi bi-box-arrow-up-right"></i></a>
+  {% if page.related_url %}<a class="dash-related" href="{{ page.related_url | relative_url }}">{{ page.related_label }} <i class="bi bi-arrow-right"></i></a>{% endif %}
+</div>
+
+<div class="dash-body">
+{{ content }}
+</div>
+
+<section class="dash-more" aria-labelledby="more-dashboards">
+  <h2 id="more-dashboards">More dashboards</h2>
+  <div class="dash-grid dash-grid-compact">
+    {% assign all = site.dashboards | sort: "order" %}
+    {% for d in all %}{% unless d.url == page.url %}{% include dashboard-card.html d=d %}{% endunless %}{% endfor %}
+  </div>
+  <a class="more-link" href="{{ '/dashboards/' | relative_url }}">Back to the full gallery →</a>
+</section>
