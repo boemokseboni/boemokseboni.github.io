@@ -54,7 +54,7 @@ layout: default
 
 ## Featured Dashboard
 
-**Natural vs. Lab-Grown Diamonds.** The Tableau companion to the diamond pricing project.
+**Natural vs. Lab-Grown Diamonds.** An interactive look at 119,307 diamond listings: where origin changes the price, and where it changes nothing.
 
 <div>
 <a class="dash-preview" href="{{ '/dashboards/#diamonds-dashboard' | relative_url }}">

@@ -10,7 +10,7 @@ tableau: true
 
 <section class="dash" id="diamonds-dashboard">
   <h3 class="proj-title">Natural vs. Lab-Grown Diamonds</h3>
-  <p>The Tableau companion to the <a href="{{ '/projects/#diamond-pricing' | relative_url }}">diamond pricing project</a>, comparing how natural and lab-grown diamonds are priced across carat, cut, color, and clarity.</p>
+  <p>An interactive look at 119,307 diamond listings from a premium retailer that sells both natural and lab-grown stones, built for a data visualization course: where origin changes the price, and where it changes nothing. It's a separate project from my <a href="{{ '/projects/#diamond-pricing' | relative_url }}">diamond pricing analysis</a>, which uses its own data, but the two explore the same question.</p>
   <div class="viz-frame">
     <tableau-viz src="https://public.tableau.com/views/Diamond_Pricing_Seboni/NaturalvsLab-Grown" toolbar="bottom" hide-tabs width="100%" height="820"></tableau-viz>
   </div>
