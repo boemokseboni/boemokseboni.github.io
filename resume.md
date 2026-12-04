@@ -18,7 +18,7 @@ permalink: /resume/
 
   <header class="cv-head">
     <p class="cv-name">Boemo K. Seboni</p>
-    <p>Philadelphia, PA · <a href="mailto:boemokseboni@gmail.com">boemokseboni@gmail.com</a> · <a href="https://www.linkedin.com/in/boemoseboni/" target="_blank" rel="noopener">LinkedIn</a></p>
+    <p>Philadelphia, PA · <a class="js-mail" href="#" data-u="boemokseboni" data-d="gmail.com">boemokseboni [at] gmail.com</a> · <a href="https://www.linkedin.com/in/boemoseboni/" target="_blank" rel="noopener">LinkedIn</a></p>
   </header>
 
   <h2 class="cv-h" id="summary">Summary</h2>
@@ -63,7 +63,6 @@ permalink: /resume/
   <ul>
     <li>Contributed to internal reporting on portfolio performance and asset activity on a portfolio with $145M+ in Assets Under Management across real estate, private equity, and infrastructure holdings.</li>
     <li>Coordinated space planning and floor plan redesign with suppliers to improve space efficiency for a specific project; secured a new commercial tenant within one month through targeted outreach, reducing vacancy time and accelerating project timelines.</li>
-    <li>Conducted property inspections and supported maintenance, improving tenant satisfaction by 10%.</li>
   </ul>
 
   <div class="cv-row"><span><b>Barista</b> | Starbucks, Philadelphia, PA</span><span class="cv-date">Oct 2021 – May 2026</span></div>
@@ -133,7 +132,7 @@ permalink: /resume/
 
   <div class="cv-row"><span><b>Diamond Price Prediction Model</b> – Machine Learning</span><span class="cv-date">Spring 2025</span></div>
   <ul>
-    <li>Built and compared regression and deep learning models in Python on a dataset of 54,000+ entries, evaluating them with R², MAE, and RMSE to select the best-performing model with 98% accuracy.</li>
+    <li>Built and compared regression and deep learning models in Python on a dataset of 54,000+ entries, evaluating them with R², MAE, and RMSE to select the best-performing model, which explained 98% of price variation (R² = 0.98).</li>
     <li>Designed a preprocessing pipeline (outlier trimming, encoding, scaling), reducing model error by 15% and improving prediction across varying price ranges.</li>
   </ul>
 

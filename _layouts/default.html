@@ -54,7 +54,7 @@
           <div class="nav-actions">
             <a class="nav-icon" href="https://www.linkedin.com/in/boemoseboni/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
             <a class="nav-icon" href="https://github.com/boemokseboni" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="bi bi-github"></i></a>
-            <a class="nav-icon" href="mailto:boemokseboni@gmail.com" aria-label="Email" title="Email"><i class="bi bi-envelope-fill"></i></a>
+            <a class="nav-icon js-mail" href="#" data-u="boemokseboni" data-d="gmail.com" aria-label="Email" title="Email"><i class="bi bi-envelope-fill"></i></a>
           </div>
         </div>
       </div>
@@ -80,7 +80,7 @@
     <footer class="site-footer-custom">
       <div class="footer-links">
         <a href="https://www.linkedin.com/in/boemoseboni/" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i> LinkedIn</a>
-        <a href="mailto:boemokseboni@gmail.com"><i class="bi bi-envelope-fill"></i> Email</a>
+        <a class="js-mail" href="#" data-u="boemokseboni" data-d="gmail.com"><i class="bi bi-envelope-fill"></i> Email</a>
         <a href="https://github.com/boemokseboni" target="_blank" rel="noopener"><i class="bi bi-github"></i> GitHub</a>
         <a href="https://public.tableau.com/app/profile/boemo.seboni/vizzes" target="_blank" rel="noopener"><i class="bi bi-bar-chart-fill"></i> Tableau Public</a>
         <a href="{{ '/resume/' | relative_url }}"><i class="bi bi-file-earmark-text-fill"></i> Resume</a>
@@ -90,6 +90,14 @@
     </footer>
 
     <script>
+      /* Email links: the address is stored in two halves and only joined in the browser,
+         so bots scanning the page's code for "name@domain" don't find it. */
+      document.querySelectorAll('.js-mail').forEach(function (a) {
+        var addr = a.getAttribute('data-u') + '@' + a.getAttribute('data-d');
+        a.href = 'mailto:' + addr;
+        if (a.textContent.indexOf('[at]') !== -1) a.textContent = addr;
+      });
+
       /* ---- Mobile menu toggle ---- */
       (function () {
         var btn = document.querySelector('.nav-toggle');

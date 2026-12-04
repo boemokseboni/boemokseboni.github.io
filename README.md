@@ -20,4 +20,4 @@ Source code for my portfolio site, built with Jekyll and GitHub Pages. The site'
 
 ## Contact
 
-[LinkedIn](https://www.linkedin.com/in/boemoseboni/) · [Email](mailto:boemokseboni@gmail.com) · [Tableau Public](https://public.tableau.com/app/profile/boemo.seboni/vizzes)
+[LinkedIn](https://www.linkedin.com/in/boemoseboni/) · [Portfolio](https://boemokseboni.github.io/) · [Tableau Public](https://public.tableau.com/app/profile/boemo.seboni/vizzes)
