@@ -1106,3 +1106,36 @@ body {
 .proj[hidden] {
   display: none;
 }
+
+/* ---------- Home: About text with photo ---------- */
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 50rem) 18rem;
+  gap: 3rem;
+  align-items: start;
+}
+
+.about-text h2 {
+  margin-top: 0;
+}
+
+.about-photo {
+  width: 100%;
+  height: auto;
+  margin-top: 0.5rem;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(47, 58, 69, 0.18);
+}
+
+/* tablets and phones: photo above the text, smaller */
+@media (max-width: 900px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  .about-photo {
+    order: -1;
+    max-width: 13rem;
+    margin: 0 auto;
+  }
+}
