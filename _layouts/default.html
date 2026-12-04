@@ -10,6 +10,9 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    {% if page.tableau %}
+    <script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
+    {% endif %}
     {% include head-custom.html %}
   </head>
   <body>
@@ -32,18 +35,23 @@
           </ul>
 
           <div class="nav-actions">
-            <a class="nav-icon" href="https://www.linkedin.com/in/boemoseboni/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-            <a class="nav-icon" href="https://github.com/boemokseboni" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
-            <a class="nav-icon" href="mailto:boemokseboni@gmail.com" aria-label="Email"><i class="bi bi-envelope-fill"></i></a>
-            <a class="nav-resume" href="{{ '/Boemo_Seboni_Resume.pdf' | relative_url }}" target="_blank" rel="noopener">Resume</a>
+            <a class="nav-icon" href="https://www.linkedin.com/in/boemoseboni/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a class="nav-icon" href="https://github.com/boemokseboni" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="bi bi-github"></i></a>
+            <a class="nav-icon" href="mailto:boemokseboni@gmail.com" aria-label="Email" title="Email"><i class="bi bi-envelope-fill"></i></a>
           </div>
         </div>
       </div>
     </nav>
 
-    <header class="page-header" role="banner">
+    <header class="page-header{% if page.url != "/" %} page-header-inner{% endif %}" role="banner">
       <h1 class="project-name">{{ page.title | default: site.title | default: site.github.repository_name }}</h1>
       <h2 class="project-tagline">{{ page.description | default: site.description | default: site.github.project_tagline }}</h2>
+      {% if page.url == "/" %}
+        <div class="header-ctas">
+          <a href="{{ '/projects/' | relative_url }}" class="cta cta-primary">View Projects</a>
+          <a href="{{ '/resume/' | relative_url }}" class="cta">View Resume</a>
+        </div>
+      {% endif %}
     </header>
 
     <main id="content" class="main-content" role="main">
@@ -57,14 +65,14 @@
         <a href="mailto:boemokseboni@gmail.com"><i class="bi bi-envelope-fill"></i> Email</a>
         <a href="https://github.com/boemokseboni" target="_blank" rel="noopener"><i class="bi bi-github"></i> GitHub</a>
         <a href="https://public.tableau.com/app/profile/boemo.seboni/vizzes" target="_blank" rel="noopener"><i class="bi bi-bar-chart-fill"></i> Tableau Public</a>
-        <a href="{{ '/Boemo_Seboni_Resume.pdf' | relative_url }}" target="_blank" rel="noopener"><i class="bi bi-file-earmark-text-fill"></i> Resume</a>
+        <a href="{{ '/resume/' | relative_url }}"><i class="bi bi-file-earmark-text-fill"></i> Resume</a>
       </div>
       <p class="footer-meta">© {{ site.time | date: "%Y" }} Boemo Kgosi Seboni · Last updated {{ site.time | date: "%B %-d, %Y" }}</p>
       <a class="back-to-top" href="#">Back to top <i class="bi bi-arrow-up"></i></a>
     </footer>
 
-    <!-- Mobile menu toggle -->
     <script>
+      /* ---- Mobile menu toggle ---- */
       (function () {
         var btn = document.querySelector('.nav-toggle');
         var menu = document.getElementById('nav-menu');
@@ -81,6 +89,44 @@
           });
         });
       })();
+
+      /* ---- Skill-pill tooltips: hover (mouse), focus (keyboard), tap (phone) ---- */
+      (function () {
+        var pills = document.querySelectorAll('.tags li[data-tip]');
+        if (!pills.length) return;
+        var tip = document.createElement('div');
+        tip.className = 'tip';
+        tip.setAttribute('role', 'tooltip');
+        tip.hidden = true;
+        document.body.appendChild(tip);
+        var current = null;
+        function show(el) {
+          current = el;
+          tip.textContent = el.dataset.tip;
+          tip.hidden = false;
+          var r = el.getBoundingClientRect();
+          var vw = document.documentElement.clientWidth;
+          var x = Math.min(Math.max(8, r.left), vw - tip.offsetWidth - 8);
+          var y = r.top - tip.offsetHeight - 8;
+          if (y < 64) y = r.bottom + 8;      /* flip below if it would hide under the nav */
+          tip.style.left = x + 'px';
+          tip.style.top = y + 'px';
+        }
+        function hide() { tip.hidden = true; current = null; }
+        pills.forEach(function (el) {
+          el.addEventListener('mouseenter', function () { show(el); });
+          el.addEventListener('mouseleave', hide);
+          el.addEventListener('focus', function () { show(el); });
+          el.addEventListener('blur', hide);
+          el.addEventListener('click', function (e) {
+            e.stopPropagation();
+            if (current === el) { hide(); } else { show(el); }
+          });
+        });
+        document.addEventListener('click', hide);
+        window.addEventListener('scroll', hide, { passive: true });
+      })();
     </script>
   </body>
+
 </html>

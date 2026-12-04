@@ -1,11 +1,13 @@
 # Links shown in the navigation bar, in order.
-# For now these jump to sections on the home page.
-# In step 2, when Projects, Dashboards and Skills get their own pages,
-# only this file changes.
+# To add a page later: create the page file, then add its title and url here.
 
-- title: About
-  url: /#about
-- title: Skills
-  url: /#skills
+- title: Home
+  url: /
 - title: Projects
-  url: /#projects
+  url: /projects/
+- title: Dashboards
+  url: /dashboards/
+- title: Skills
+  url: /skills/
+- title: Resume
+  url: /resume/
