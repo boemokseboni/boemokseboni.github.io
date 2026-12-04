@@ -1,6 +1,5 @@
 ---
 layout: default
-tableau: true
 ---
 
 ## About
@@ -54,10 +53,13 @@ Lately, I've been deepening my skills in open-source intelligence (OSINT). This 
 
 ## Featured Dashboard
 
-**Natural vs. Lab-Grown Diamonds.** The Tableau companion to the diamond pricing project. Click around: it's live.
+**Natural vs. Lab-Grown Diamonds.** The Tableau companion to the diamond pricing project.
 
-<div class="viz-frame">
-  <tableau-viz src="https://public.tableau.com/views/Diamond_Pricing_Seboni/NaturalvsLab-Grown" toolbar="bottom" hide-tabs width="100%" height="820"></tableau-viz>
+<div>
+<a class="dash-preview" href="{{ '/dashboards/#diamonds-dashboard' | relative_url }}">
+  <img src="https://public.tableau.com/static/images/Di/Diamond_Pricing_Seboni/NaturalvsLab-Grown/1.png" alt="Preview of the Natural vs. Lab-Grown Diamonds Tableau dashboard" loading="lazy">
+  <span class="dash-cta">Explore the live dashboard →</span>
+</a>
 </div>
 
 <a class="more-link" href="{{ '/dashboards/' | relative_url }}">All dashboards →</a>

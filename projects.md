@@ -5,10 +5,15 @@ description: "Hover or tap a skill to see what it means. Click a chart to enlarg
 permalink: /projects/
 ---
 
-<!-- ============ ACADEMIC ============ -->
-## Academic
+<!-- Filter bar: buttons are built automatically from each card's data-tools list -->
+<div class="proj-filter" role="group" aria-label="Filter projects by tool"><span class="filter-label">Filter by tool</span></div>
 
-<article class="proj" id="botswana-exports">
+<!-- ============ ACADEMIC ============ -->
+<section class="proj-group">
+
+<h2 id="academic">Academic</h2>
+
+<article class="proj" id="botswana-exports" data-tools="Python, SAS">
   <a class="proj-img lightbox-link" href="{{ '/assets/images/botswana_export_mix.png' | relative_url }}">
     <span class="img-wrap">
       <img src="{{ '/assets/images/botswana_export_mix.png' | relative_url }}" alt="Stacked bar chart of Botswana's annual exports, 2000–2023: diamonds and precious stones made up 64–91% of the total every year.">
@@ -51,7 +56,7 @@ permalink: /projects/
   </div>
 </article>
 
-<article class="proj" id="quantmod">
+<article class="proj" id="quantmod" data-tools="R">
   <a class="proj-img lightbox-link" href="{{ '/assets/images/quantmod_msft_2020.png' | relative_url }}">
     <span class="img-wrap">
       <img src="{{ '/assets/images/quantmod_msft_2020.png' | relative_url }}" alt="Microsoft's 2020 stock price chart with 20- and 50-day moving averages and trading volume.">
@@ -89,7 +94,7 @@ permalink: /projects/
   </div>
 </article>
 
-<article class="proj" id="diamond-pricing">
+<article class="proj" id="diamond-pricing" data-tools="Python, JMP, Tableau">
   <a class="proj-img lightbox-link" href="{{ '/assets/images/diamond_price_gap.png' | relative_url }}">
     <span class="img-wrap">
       <img src="{{ '/assets/images/diamond_price_gap.png' | relative_url }}" alt="Median listing price by carat band, natural vs. lab-grown diamonds: the natural premium grows from 1.9 times to 8.1 times as carat size increases.">
@@ -129,3 +134,5 @@ permalink: /projects/
     <p class="proj-note">Code developed with AI assistance.</p>
   </div>
 </article>
+
+</section>

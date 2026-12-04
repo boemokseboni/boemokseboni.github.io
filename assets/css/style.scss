@@ -293,8 +293,12 @@ html {
 .skills-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1.25rem 2.5rem;
+  gap: 1.5rem 2.5rem;
   margin-top: 1rem;
+}
+
+@media screen and (min-width: 72em) {
+  .skills-grid { grid-template-columns: repeat(3, 1fr); }
 }
 
 @media (max-width: 640px) {
@@ -943,4 +947,162 @@ body {
 @media (max-width: 760px) {
   .resume-actions { justify-content: center; }
   .cv-jump { justify-content: center; }
+}
+
+/* =====================================================================
+   STEP 4: sticky resume bar, readable text width, Home dashboard preview,
+           Skills chips, Projects filter
+   ===================================================================== */
+
+/* ---------- Readable line length for plain paragraphs ----------
+   Cards, dashboards and the resume stay wide; running text stays ~80 characters. */
+.main-content > p,
+.main-content > ul,
+.main-content > ol {
+  max-width: 50rem;
+}
+
+/* ---------- Larger skill chips ---------- */
+.skill-group .chip,
+.core-skills .chip {
+  padding: 0.28rem 0.85rem;
+  font-size: 0.92rem;
+}
+
+/* ---------- Resume: section bar stays visible while scrolling ---------- */
+.resume-actions {
+  position: sticky;
+  top: 3.4rem;                      /* just below the main nav bar */
+  z-index: 800;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid #dde4eb;
+  border-radius: 10px;
+  background-color: rgba(242, 244, 246, 0.94);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 2px 8px rgba(47, 58, 69, 0.08);
+}
+
+.main-content .cv-jump a {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  color: #3a4654;
+}
+
+.main-content .cv-jump a.active {
+  background-color: #2c3640;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+/* headings land below both bars when jumped to */
+.main-content .paper h2.cv-h {
+  scroll-margin-top: 8rem;
+}
+
+@media (max-width: 760px) {
+  .resume-actions {
+    flex-wrap: nowrap;
+    padding: 0.45rem 0.6rem;
+    gap: 0.5rem;
+  }
+  .cv-jump {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    justify-content: flex-start;
+    font-size: 0.88rem;
+    scrollbar-width: none;
+  }
+  .main-content a.cta-dark {
+    flex-shrink: 0;
+    padding: 0.35rem 0.8rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* ---------- Home: dashboard preview card ---------- */
+.main-content a.dash-preview {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: 1px solid #dde4eb;
+  border-radius: 10px;
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(47, 58, 69, 0.08);
+  transition: box-shadow 0.15s, border-color 0.15s;
+}
+
+.dash-preview img {
+  display: block;
+  width: 100%;
+  max-height: 34rem;
+  object-fit: cover;
+  object-position: top;
+}
+
+.dash-preview .dash-cta {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  background-color: #2c3640;
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.main-content a.dash-preview:hover {
+  border-color: #7d93a8;
+  box-shadow: 0 6px 16px rgba(47, 58, 69, 0.15);
+}
+
+/* ---------- Projects: filter bar ---------- */
+.proj-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.5rem 0 1.5rem;
+}
+
+.proj-filter .filter-label {
+  margin-right: 0.25rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #5b6b7b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.proj-filter button {
+  padding: 0.3rem 0.9rem;
+  border: 1.5px solid #c5ced8;
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: #3a4654;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.proj-filter button:hover {
+  border-color: #4a5866;
+}
+
+.proj-filter button[aria-pressed="true"] {
+  border-color: #2c3640;
+  background-color: #2c3640;
+  color: #ffffff;
+}
+
+.proj-filter .filter-count {
+  margin-left: 0.25rem;
+  font-size: 0.9rem;
+  color: #7d8a97;
+}
+
+.proj[hidden] {
+  display: none;
 }

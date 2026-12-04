@@ -225,6 +225,69 @@
           }, 150);
         });
       })();
+
+      /* ---- Resume: highlight the section you're reading in the sticky bar ---- */
+      (function () {
+        var links = document.querySelectorAll('.cv-jump a');
+        if (!links.length) return;
+        var heads = [];
+        links.forEach(function (a) {
+          var h = document.getElementById(a.getAttribute('href').slice(1));
+          if (h) heads.push({ h: h, a: a });
+        });
+        function update() {
+          var current = null;
+          heads.forEach(function (x) {
+            if (x.h.getBoundingClientRect().top < 160) current = x.a;   /* passed under the bars */
+          });
+          links.forEach(function (a) { a.classList.toggle('active', a === current); });
+        }
+        window.addEventListener('scroll', update, { passive: true });
+        update();
+      })();
+
+      /* ---- Projects: filter bar, built automatically ----
+         Each project card lists its tools in data-tools="Python, SAS". The bar
+         collects every tool across all cards, so a new project's tools appear
+         in the bar automatically. */
+      (function () {
+        var bar = document.querySelector('.proj-filter');
+        var cards = document.querySelectorAll('.proj[data-tools]');
+        if (!bar || !cards.length) return;
+        var tools = [];
+        cards.forEach(function (c) {
+          c.dataset.tools.split(',').forEach(function (t) {
+            t = t.trim();
+            if (t && tools.indexOf(t) === -1) tools.push(t);
+          });
+        });
+        var count = document.createElement('span');
+        count.className = 'filter-count';
+        function make(label) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.textContent = label;
+          b.setAttribute('aria-pressed', label === 'All' ? 'true' : 'false');
+          b.addEventListener('click', function () {
+            bar.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+            var shown = 0;
+            cards.forEach(function (c) {
+              var has = label === 'All' || c.dataset.tools.split(',').map(function (t) { return t.trim(); }).indexOf(label) !== -1;
+              c.hidden = !has;
+              if (has) shown++;
+            });
+            /* hide group headings (e.g. "Academic") that have no visible projects */
+            document.querySelectorAll('.proj-group').forEach(function (g) {
+              g.hidden = !g.querySelector('.proj:not([hidden])');
+            });
+            count.textContent = label === 'All' ? '' : shown + (shown === 1 ? ' project' : ' projects');
+          });
+          bar.appendChild(b);
+        }
+        make('All');
+        tools.forEach(make);
+        bar.appendChild(count);
+      })();
     </script>
   </body>
 

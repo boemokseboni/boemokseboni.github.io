@@ -66,7 +66,7 @@ permalink: /resume/
     <li>Conducted property inspections and supported maintenance, improving tenant satisfaction by 10%.</li>
   </ul>
 
-  <div class="cv-row"><span><b>Barista</b> | Starbucks, Philadelphia, PA</span><span class="cv-date">Oct 2021 – May 2025</span></div>
+  <div class="cv-row"><span><b>Barista</b> | Starbucks, Philadelphia, PA</span><span class="cv-date">Oct 2021 – May 2026</span></div>
   <ul>
     <li>Delivered high-quality customer service to 100+ customers per shift in a fast-paced setting, adapting to shifting demands to keep customers satisfied.</li>
     <li>Trained and mentored 7+ new baristas, reducing onboarding time by 25% and improving overall team efficiency.</li>
@@ -135,17 +135,6 @@ permalink: /resume/
   <ul>
     <li>Built and compared regression and deep learning models in Python on a dataset of 54,000+ entries, evaluating them with R², MAE, and RMSE to select the best-performing model with 98% accuracy.</li>
     <li>Designed a preprocessing pipeline (outlier trimming, encoding, scaling), reducing model error by 15% and improving prediction across varying price ranges.</li>
-  </ul>
-
-  <div class="cv-row"><span><b>Stock Sentiment Analysis</b> – Machine Learning</span><span class="cv-date">Fall 2024</span></div>
-  <ul>
-    <li>Engineered a Python algorithm to analyze Apple and Tesla stock volatility using sentiment scoring and regression models.</li>
-    <li>Integrated data on U.S. presidential candidates to evaluate correlations between public sentiment and stock market trends.</li>
-  </ul>
-
-  <div class="cv-row"><span><b>Fe y Alegría Survey Analysis</b> – Data Analysis</span><span class="cv-date">Spring 2024</span></div>
-  <ul>
-    <li>Partnered with an education nonprofit to analyze 500+ multilingual student surveys in Excel and Alteryx, identifying learning gaps and recommending data-driven interventions to improve the student experience.</li>
   </ul>
 
   <div class="cv-row"><span><b><a href="https://public.tableau.com/app/profile/boemo.seboni/viz/AppleMusic24Replay/Final" target="_blank" rel="noopener">Apple Music Dashboard</a></b> – Data Visualization</span><span class="cv-date">Spring 2024</span></div>
