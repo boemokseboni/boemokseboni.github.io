@@ -43,7 +43,8 @@
       </div>
     </nav>
 
-    <header class="page-header{% if page.url != "/" %} page-header-inner{% endif %}" role="banner">
+    <header class="page-header{% if page.url == "/" %} page-header-home{% else %} page-header-inner{% endif %}" role="banner">
+      {% if page.url == "/" %}{% include header-journey.html %}{% endif %}
       <h1 class="project-name">{{ page.title | default: site.title | default: site.github.repository_name }}</h1>
       <h2 class="project-tagline">{{ page.description | default: site.description | default: site.github.project_tagline }}</h2>
       {% if page.url == "/" %}
