@@ -13,33 +13,35 @@
 <g class="stop stop-3" data-tip="Moreton Hall Prep School, Bury St Edmunds, England · Volunteer boarding house assistant, 2020" aria-label="Moreton Hall Prep School, Bury St Edmunds, England · Volunteer boarding house assistant, 2020" role="img"><circle class="hit" cx="1066" cy="50" r="16"/><circle class="halo" cx="1066" cy="50" r="9"/><circle class="dot" cx="1066" cy="50" r="4"/><text x="1078" y="44" text-anchor="start">52.25°N 0.74°E</text></g>
 <g class="stop stop-4" data-tip="Philadelphia, USA · Saint Joseph's University, 2021–present" aria-label="Philadelphia, USA · Saint Joseph's University, 2021–present" role="img"><circle class="hit" cx="747" cy="102" r="16"/><circle class="halo" cx="747" cy="102" r="9"/><circle class="dot" cx="747" cy="102" r="4"/><text x="735" y="106" text-anchor="end">39.95°N 75.17°W</text></g>
 </svg>
+<script>
+  /* Phones: the map sits below the buttons and is framed on the part of the world
+     the journey covers (the Americas to Africa), shown whole instead of cropped. */
+  (function () {
+    var map = document.querySelector('.hdr-art');
+    var phone = window.matchMedia('(max-width: 760px)');
+    function frame() {
+      map.setAttribute('viewBox', phone.matches ? '560 0 840 460' : '0 0 1920 460');
+      map.setAttribute('preserveAspectRatio', phone.matches ? 'xMidYMid meet' : 'xMidYMid slice');
+    }
+    frame();
+    if (phone.addEventListener) phone.addEventListener('change', frame); else phone.addListener(frame);
+  })();
+</script>
 <svg class="hdr-diamond" viewBox="0 0 320 320" aria-hidden="true">
   <defs>
     <radialGradient id="gemGlow" cx="50%" cy="45%" r="50%">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.16"/>
-      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="gemBeam" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#ffffff" stop-opacity="0.07"/>
       <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
-    </linearGradient>
+    </radialGradient>
   </defs>
-  <path class="gem-beam" d="M128 -260H192L318 150H2Z" fill="url(#gemBeam)"/>
   <ellipse class="gem-glow" cx="160" cy="132" rx="160" ry="128" fill="url(#gemGlow)"/>
-  <g class="gem-stand">
-    <path d="M160 229V262"/>
-    <ellipse cx="160" cy="266" rx="52" ry="8"/>
-    <path d="M108 266V273M212 266V273"/>
-    <path d="M108 273A52 8 0 0 0 212 273"/>
-  </g>
-  <path class="gem-ticks"/>
   <path class="gem-back"/>
   <g class="gem-fills"></g>
   <path class="gem-front"/>
   <g class="gem-glints"></g>
 </svg>
 <script>
-  /* Header diamond: a round brilliant turning slowly on a display stand under a spotlight.
+  /* Header diamond: a round brilliant turning slowly in soft light.
      Every facet edge is a point on a 3D gem, projected and redrawn each frame;
      facets brighten as they face the light, and a glint flashes when one lines up with it. */
   (function () {
@@ -47,12 +49,12 @@
     if (!svg) return;
     var NS = 'http://www.w3.org/2000/svg';
     var q = function (s) { return svg.querySelector(s); };
-    var back = q('.gem-back'), front = q('.gem-front'), ticks = q('.gem-ticks');
+    var back = q('.gem-back'), front = q('.gem-front');
     var fillsG = q('.gem-fills'), glintsG = q('.gem-glints');
 
     var CX = 160, R = 150, RT = 81, YG = 100, YT = 52, YS = 76, YC = 229, TILT = 0.07;
     var N = 16, STEP = Math.PI * 2 / N;
-    var TURN_SECONDS = 32;                  /* one full turn */
+    var TURN_SECONDS = 44;                  /* one full turn */
     var LIGHT_PAV = 0.55, LIGHT_CROWN = -0.45;
 
     function P(th, r, y) { return [CX + r * Math.sin(th), y + TILT * r * Math.cos(th)]; }
@@ -81,7 +83,7 @@
     }
 
     function draw(phi, sparkle) {
-      var fr = '', bk = '', tk = '', n = 0;
+      var fr = '', bk = '';
       function seg(a, b, isFront) { var s = 'M' + f(a) + 'L' + f(b); if (isFront) fr += s; else bk += s; }
       var culet = [CX, YC];
       for (var i = 0; i < N; i++) {
@@ -116,12 +118,7 @@
         }
         pf.prev = pb;
       }
-      /* marks on the turntable, turning with the gem */
-      for (var k = 0; k < 12; k++) {
-        var a = k * Math.PI / 6 + phi;
-        if (Math.cos(a) > 0) { var m = [CX + 52 * Math.sin(a), 266 + 8 * Math.cos(a)]; tk += 'M' + f(m) + 'L' + f([m[0], m[1] + 2.5]); }
-      }
-      front.setAttribute('d', fr); back.setAttribute('d', bk); ticks.setAttribute('d', tk);
+      front.setAttribute('d', fr); back.setAttribute('d', bk);
     }
 
     var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
