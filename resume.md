@@ -34,7 +34,7 @@ permalink: /resume/
   <dl class="cv-skills">
     <dt>Methodologies</dt><dd>Exploratory Data Analysis, KPI Reporting, Predictive Modeling, Data Validation, Time Series Analysis, Statistical Research Methods, Data Manipulation, Strategic Analysis</dd>
     <dt>Reporting & Visualization</dt><dd>Tableau, Excel (Power Query, Solver, PivotTables, Macros), Power BI, PowerPoint</dd>
-    <dt>Programming Tools</dt><dd>Python, R, SQL, SAS, JMP, Alteryx</dd>
+    <dt>Programming Tools</dt><dd>Python, R, PowerShell, SQL, SAS, JMP, Alteryx</dd>
     <dt>Databases</dt><dd>Snowflake, MS Access</dd>
   </dl>
 
