@@ -13,4 +13,133 @@
 <g class="stop stop-3" data-tip="Moreton Hall Prep School, Bury St Edmunds, England · Volunteer boarding house assistant, 2020" aria-label="Moreton Hall Prep School, Bury St Edmunds, England · Volunteer boarding house assistant, 2020" role="img"><circle class="hit" cx="1066" cy="50" r="16"/><circle class="halo" cx="1066" cy="50" r="9"/><circle class="dot" cx="1066" cy="50" r="4"/><text x="1078" y="44" text-anchor="start">52.25°N 0.74°E</text></g>
 <g class="stop stop-4" data-tip="Philadelphia, USA · Saint Joseph's University, 2021–present" aria-label="Philadelphia, USA · Saint Joseph's University, 2021–present" role="img"><circle class="hit" cx="747" cy="102" r="16"/><circle class="halo" cx="747" cy="102" r="9"/><circle class="dot" cx="747" cy="102" r="4"/><text x="735" y="106" text-anchor="end">39.95°N 75.17°W</text></g>
 </svg>
-<svg class="hdr-diamond" viewBox="0 0 320 320" aria-hidden="true"><g><path d="M79 52L241 52L310 100L160 229L10 100Z"/><path d="M10 100H310"/><path d="M10 100L79 52"/><path d="M10 100L160 229"/><path d="M48 100L79 52"/><path d="M48 100L160 229"/><path d="M85 100L120 52"/><path d="M85 100L160 229"/><path d="M122 100L160 52"/><path d="M122 100L160 229"/><path d="M160 100L160 52"/><path d="M160 100L160 229"/><path d="M198 100L160 52"/><path d="M198 100L160 229"/><path d="M235 100L200 52"/><path d="M235 100L160 229"/><path d="M272 100L241 52"/><path d="M272 100L160 229"/><path d="M310 100L241 52"/><path d="M310 100L160 229"/><path d="M10 100L29 76L48 100"/><path d="M48 100L66 76L85 100"/><path d="M85 100L104 76L122 100"/><path d="M122 100L141 76L160 100"/><path d="M160 100L179 76L198 100"/><path d="M198 100L216 76L235 100"/><path d="M235 100L254 76L272 100"/><path d="M272 100L291 76L310 100"/></g></svg>
+<svg class="hdr-diamond" viewBox="0 0 320 320" aria-hidden="true">
+  <defs>
+    <radialGradient id="gemGlow" cx="50%" cy="45%" r="50%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gemBeam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.07"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path class="gem-beam" d="M128 -260H192L318 150H2Z" fill="url(#gemBeam)"/>
+  <ellipse class="gem-glow" cx="160" cy="132" rx="160" ry="128" fill="url(#gemGlow)"/>
+  <g class="gem-stand">
+    <path d="M160 229V262"/>
+    <ellipse cx="160" cy="266" rx="52" ry="8"/>
+    <path d="M108 266V273M212 266V273"/>
+    <path d="M108 273A52 8 0 0 0 212 273"/>
+  </g>
+  <path class="gem-ticks"/>
+  <path class="gem-back"/>
+  <g class="gem-fills"></g>
+  <path class="gem-front"/>
+  <g class="gem-glints"></g>
+</svg>
+<script>
+  /* Header diamond: a round brilliant turning slowly on a display stand under a spotlight.
+     Every facet edge is a point on a 3D gem, projected and redrawn each frame;
+     facets brighten as they face the light, and a glint flashes when one lines up with it. */
+  (function () {
+    var svg = document.querySelector('.hdr-diamond');
+    if (!svg) return;
+    var NS = 'http://www.w3.org/2000/svg';
+    var q = function (s) { return svg.querySelector(s); };
+    var back = q('.gem-back'), front = q('.gem-front'), ticks = q('.gem-ticks');
+    var fillsG = q('.gem-fills'), glintsG = q('.gem-glints');
+
+    var CX = 160, R = 150, RT = 81, YG = 100, YT = 52, YS = 76, YC = 229, TILT = 0.07;
+    var N = 16, STEP = Math.PI * 2 / N;
+    var TURN_SECONDS = 32;                  /* one full turn */
+    var LIGHT_PAV = 0.55, LIGHT_CROWN = -0.45;
+
+    function P(th, r, y) { return [CX + r * Math.sin(th), y + TILT * r * Math.cos(th)]; }
+    function f(p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }
+
+    /* one polygon per facet: 16 pavilion triangles + 8 crown quads */
+    var facets = [];
+    for (var i = 0; i < N + N / 2; i++) {
+      var el = document.createElementNS(NS, 'path');
+      fillsG.appendChild(el);
+      facets.push({ el: el, prev: 0 });
+    }
+
+    function glint(x, y) {
+      var s = 6 + Math.random() * 6, g = document.createElementNS(NS, 'path');
+      g.setAttribute('d', 'M0 ' + -s + 'Q0 0 ' + s + ' 0Q0 0 0 ' + s + 'Q0 0 ' + -s + ' 0Q0 0 0 ' + -s + 'Z');
+      g.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') scale(0)');
+      glintsG.appendChild(g);
+      var t0 = performance.now();
+      (function grow(t) {
+        var k = Math.min((t - t0) / 750, 1), sc = Math.sin(k * Math.PI);
+        g.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + (k * 45).toFixed(1) + ') scale(' + sc.toFixed(3) + ')');
+        g.style.opacity = (0.75 * sc).toFixed(3);
+        if (k < 1) requestAnimationFrame(grow); else g.remove();
+      })(t0);
+    }
+
+    function draw(phi, sparkle) {
+      var fr = '', bk = '', tk = '', n = 0;
+      function seg(a, b, isFront) { var s = 'M' + f(a) + 'L' + f(b); if (isFront) fr += s; else bk += s; }
+      var culet = [CX, YC];
+      for (var i = 0; i < N; i++) {
+        var th = i * STEP + phi, mid = th + STEP / 2;
+        var g1 = P(th, R, YG), g2 = P(th + STEP, R, YG), pk = P(mid, R * 0.9, YS);
+        var fm = Math.cos(mid) > 0;
+        seg(g1, g2, fm);                               /* girdle */
+        seg(g1, culet, Math.cos(th) > 0);              /* pavilion */
+        seg(g1, pk, fm); seg(pk, g2, fm);              /* upper girdle facets */
+        if (i % 2 === 0) {
+          var t1 = P(th, RT, YT), t2 = P(th + 2 * STEP, RT, YT);
+          seg(t1, t2, Math.cos(th + STEP) > 0);        /* table */
+          seg(t1, g1, Math.cos(th) > 0);               /* crown main */
+          seg(t1, pk, fm);
+          /* crown facet */
+          var cm = th + STEP, cf = facets[N + i / 2];
+          var cb = Math.cos(cm) > 0 ? Math.pow(Math.max(0, Math.cos(cm - LIGHT_CROWN)), 14) : 0;
+          cf.el.setAttribute('d', 'M' + f(t1) + 'L' + f(t2) + 'L' + f(P(th + 2 * STEP, R, YG)) + 'L' + f(g1) + 'Z');
+          cf.el.style.opacity = (0.13 * cb).toFixed(3);
+          if (sparkle && cb > 0.92 && cf.prev <= 0.92 && Math.random() < 0.65) {
+            var c = P(cm, (R + RT) / 2, (YG + YT) / 2); glint(c[0], c[1]);
+          }
+          cf.prev = cb;
+        }
+        /* pavilion facet */
+        var pf = facets[i];
+        var pb = fm ? Math.pow(Math.max(0, Math.cos(mid - LIGHT_PAV)), 16) : 0;
+        pf.el.setAttribute('d', 'M' + f(g1) + 'L' + f(g2) + 'L' + f(culet) + 'Z');
+        pf.el.style.opacity = (0.11 * pb).toFixed(3);
+        if (sparkle && pb > 0.92 && pf.prev <= 0.92 && Math.random() < 0.6) {
+          var c2 = P(mid, R * 0.62, YG + (YC - YG) * 0.32); glint(c2[0], c2[1]);
+        }
+        pf.prev = pb;
+      }
+      /* marks on the turntable, turning with the gem */
+      for (var k = 0; k < 12; k++) {
+        var a = k * Math.PI / 6 + phi;
+        if (Math.cos(a) > 0) { var m = [CX + 52 * Math.sin(a), 266 + 8 * Math.cos(a)]; tk += 'M' + f(m) + 'L' + f([m[0], m[1] + 2.5]); }
+      }
+      front.setAttribute('d', fr); back.setAttribute('d', bk); ticks.setAttribute('d', tk);
+    }
+
+    var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (still) { draw(0.35, false); return; }
+
+    var running = false, visible = true, start = performance.now();
+    function shown() { return visible && getComputedStyle(svg).display !== 'none'; }
+    function loop(t) {
+      if (!shown()) { running = false; return; }
+      draw(((t - start) / 1000) * (Math.PI * 2 / TURN_SECONDS), true);
+      requestAnimationFrame(loop);
+    }
+    function kick() { if (!running && shown()) { running = true; requestAnimationFrame(loop); } }
+    draw(0, false);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) { visible = e[0].isIntersecting; kick(); }).observe(svg);
+    }
+    window.addEventListener('resize', kick);
+    kick();
+  })();
+</script>
