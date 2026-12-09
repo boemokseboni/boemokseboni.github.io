@@ -25,18 +25,18 @@ layout: default
 
 <div class="featured-grid">
 
+<a class="feature-card" href="{{ '/projects/#white-cat-detector' | relative_url }}">
+  <img src="{{ '/assets/images/white_cat_auc_gap.png' | relative_url }}" alt="Image classifiers compared on familiar vs. unseen scenes: every model scores lower on unseen scenes">
+  <span class="feature-meta">Python · Dec 2026</span>
+  <span class="feature-title">White Cat Eating Image Detection: A Comparison of Machine Learning Approaches for Camera Images</span>
+  <span class="feature-desc">Can a model spot one cat's mealtimes from camera frames, even in a scene it has never seen?</span>
+</a>
+
 <a class="feature-card" href="{{ '/projects/#botswana-exports' | relative_url }}">
   <img src="{{ '/assets/images/botswana_export_mix.png' | relative_url }}" alt="Botswana annual exports, diamonds vs. all other exports, 2000–2023">
   <span class="feature-meta">Python & SAS Viya · Aug 2026</span>
   <span class="feature-title">Forecasting Botswana's Export Diversification Opportunities</span>
   <span class="feature-desc">Which non-diamond exports could grow, and how reliably can models spot them?</span>
-</a>
-
-<a class="feature-card" href="{{ '/projects/#quantmod' | relative_url }}">
-  <img src="{{ '/assets/images/quantmod_msft_2020.png' | relative_url }}" alt="Microsoft stock price in 2020 with 20- and 50-day moving averages">
-  <span class="feature-meta">R · Oct 2026</span>
-  <span class="feature-title">Stock & Economic Data Analysis with quantmod</span>
-  <span class="feature-desc">Pulling live market and economic data into R and charting it.</span>
 </a>
 
 <a class="feature-card" href="{{ '/projects/#diamond-pricing' | relative_url }}">
