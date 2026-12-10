@@ -1,0 +1,13 @@
+{%- comment -%} One project card. Usage: {% include project-card.html p=doc %} {%- endcomment -%}
+<a class="pcard" href="{{ include.p.url | relative_url }}" data-type="{{ include.p.type }}" data-status="{{ include.p.status }}" data-topics="{{ include.p.topics | join: '|' }}">
+  <span class="pcard-thumb">
+    <img src="{{ include.p.image | relative_url }}" alt="" loading="lazy">
+    {% if include.p.status == 'in-progress' %}<span class="pcard-badge">In progress{% if include.p.status_note %} · {{ include.p.status_note }}{% endif %}</span>{% endif %}
+  </span>
+  <span class="pcard-body">
+    <span class="dash-kicker">{% if include.p.type == 'personal' %}Personal{% else %}Academic{% endif %} · {{ include.p.meta }}</span>
+    <span class="pcard-title">{{ include.p.title }}</span>
+    <span class="pcard-desc">{{ include.p.summary }}</span>
+    <span class="pcard-tools">{% for t in include.p.tools %}<span>{{ t }}</span>{% endfor %}</span>
+  </span>
+</a>

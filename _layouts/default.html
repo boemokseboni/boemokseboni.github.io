@@ -272,47 +272,60 @@
         update();
       })();
 
-      /* ---- Projects: filter bar, built automatically ----
-         Each project card lists its tools in data-tools="Python, SAS". The bar
-         collects every tool across all cards, so a new project's tools appear
-         in the bar automatically. */
+      /* ---- Projects: filter bar ----
+         "Show" filters by kind (Personal / Academic) and status (In progress).
+         "Topic" buttons are collected from every card's data-topics, so a new
+         project's topics appear in the bar automatically. Both filters combine. */
       (function () {
         var bar = document.querySelector('.proj-filter');
-        var cards = document.querySelectorAll('.proj[data-tools]');
+        var cards = document.querySelectorAll('.proj-group .pcard');
         if (!bar || !cards.length) return;
-        var tools = [];
+        var showRow = bar.querySelector('[data-filter="show"]');
+        var topicRow = bar.querySelector('[data-filter="topic"]');
+        var state = { show: 'All', topic: 'All' };
+        var topics = [];
         cards.forEach(function (c) {
-          c.dataset.tools.split(',').forEach(function (t) {
-            t = t.trim();
-            if (t && tools.indexOf(t) === -1) tools.push(t);
-          });
+          c.dataset.topics.split('|').forEach(function (t) { if (t && topics.indexOf(t) === -1) topics.push(t); });
         });
+        topics.sort();
         var count = document.createElement('span');
         count.className = 'filter-count';
-        function make(label) {
+        function matches(c) {
+          var s = state.show === 'All' ||
+            (state.show === 'Personal' && c.dataset.type === 'personal') ||
+            (state.show === 'Academic' && c.dataset.type === 'academic') ||
+            (state.show === 'In progress' && c.dataset.status === 'in-progress');
+          var t = state.topic === 'All' || c.dataset.topics.split('|').indexOf(state.topic) !== -1;
+          return s && t;
+        }
+        function apply() {
+          var shown = 0;
+          cards.forEach(function (c) { var m = matches(c); c.hidden = !m; if (m) shown++; });
+          /* hide a section (e.g. "Academic") when none of its projects are showing */
+          document.querySelectorAll('.proj-group').forEach(function (g) {
+            g.hidden = !g.querySelector('.pcard:not([hidden])');
+          });
+          var empty = document.querySelector('.filter-empty');
+          if (empty) empty.hidden = shown > 0;
+          var all = state.show === 'All' && state.topic === 'All';
+          count.textContent = all ? '' : shown + (shown === 1 ? ' project' : ' projects');
+        }
+        function make(row, key, label) {
           var b = document.createElement('button');
           b.type = 'button';
           b.textContent = label;
           b.setAttribute('aria-pressed', label === 'All' ? 'true' : 'false');
           b.addEventListener('click', function () {
-            bar.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-            var shown = 0;
-            cards.forEach(function (c) {
-              var has = label === 'All' || c.dataset.tools.split(',').map(function (t) { return t.trim(); }).indexOf(label) !== -1;
-              c.hidden = !has;
-              if (has) shown++;
-            });
-            /* hide group headings (e.g. "Academic") that have no visible projects */
-            document.querySelectorAll('.proj-group').forEach(function (g) {
-              g.hidden = !g.querySelector('.proj:not([hidden])');
-            });
-            count.textContent = label === 'All' ? '' : shown + (shown === 1 ? ' project' : ' projects');
+            row.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+            state[key] = label;
+            apply();
           });
-          bar.appendChild(b);
+          row.appendChild(b);
         }
-        make('All');
-        tools.forEach(make);
-        bar.appendChild(count);
+        ['All', 'Personal', 'Academic', 'In progress'].forEach(function (l) { make(showRow, 'show', l); });
+        make(topicRow, 'topic', 'All');
+        topics.forEach(function (t) { make(topicRow, 'topic', t); });
+        topicRow.appendChild(count);
       })();
     </script>
   </body>

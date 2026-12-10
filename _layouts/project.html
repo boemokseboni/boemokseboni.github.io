@@ -1,0 +1,38 @@
+---
+layout: default
+---
+{%- comment -%}
+  Page for one project. Everything comes from a file in _projects/:
+  the front matter fills the badges and chart, and the body is the write-up
+  (framing paragraph, bullets, skill tags, links and note).
+{%- endcomment -%}
+<nav class="dash-crumb" aria-label="Breadcrumb">
+  <a href="{{ '/projects/' | relative_url }}"><i class="bi bi-arrow-left"></i> All projects</a>
+</nav>
+
+<ul class="dash-meta">
+  <li><i class="bi {% if page.type == 'personal' %}bi-person{% else %}bi-mortarboard{% endif %}"></i> {% if page.type == 'personal' %}Personal project{% else %}Academic project{% endif %}</li>
+  {% if page.status == 'in-progress' %}<li class="meta-progress"><i class="bi bi-hourglass-split"></i> In progress{% if page.status_note %}: {{ page.status_note }}{% endif %}</li>{% endif %}
+  <li><i class="bi bi-tools"></i> {{ page.meta }}</li>
+</ul>
+
+<article class="proj proj-page">
+  <a class="proj-img lightbox-link" href="{{ page.image | relative_url }}">
+    <span class="img-wrap">
+      <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | escape }}">
+      <span class="hint">Click to enlarge</span>
+    </span>
+  </a>
+  <div class="proj-body">
+{{ content }}
+  </div>
+</article>
+
+<section class="dash-more" aria-labelledby="more-projects">
+  <h2 id="more-projects">More projects</h2>
+  <div class="pgrid pgrid-compact">
+    {% assign all = site.projects | sort: "order" %}
+    {% for p in all %}{% unless p.url == page.url %}{% include project-card.html p=p %}{% endunless %}{% endfor %}
+  </div>
+  <a class="more-link" href="{{ '/projects/' | relative_url }}">Back to all projects →</a>
+</section>

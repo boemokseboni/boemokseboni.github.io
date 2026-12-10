@@ -9,7 +9,7 @@ data: "119,307 listings from a premium retailer selling both natural and lab-gro
 view: "Diamond_Pricing_Seboni/NaturalvsLab-Grown"
 height: 820
 summary: "119,307 diamond listings: where being natural or lab-grown changes the price, and where it changes nothing."
-related_url: "/projects/#diamond-pricing"
+related_url: "/projects/diamond-pricing/"
 related_label: "Related project: Diamond pricing analysis"
 ---
 
@@ -22,4 +22,4 @@ related_label: "Related project: Diamond pricing analysis"
 
 The dashboard closes with recommendations for buyers and retailers based on these patterns.
 
-This is a separate project from my [diamond pricing analysis]({{ '/projects/#diamond-pricing' | relative_url }}), which uses different data, but the two explore the same question.
+This is a separate project from my [diamond pricing analysis]({{ '/projects/diamond-pricing/' | relative_url }}), which uses different data, but the two explore the same question.

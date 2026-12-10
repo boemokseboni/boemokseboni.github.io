@@ -10,6 +10,10 @@ collections:
   dashboards:
     output: true
     permalink: /dashboards/:name/
+  # Each project is one file in _projects/ and gets its own page at /projects/<file-name>/
+  projects:
+    output: true
+    permalink: /projects/:name/
 
 defaults:
   - scope:
@@ -18,3 +22,8 @@ defaults:
     values:
       layout: dashboard
       tableau: true
+  - scope:
+      path: ""
+      type: projects
+    values:
+      layout: project
