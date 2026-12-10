@@ -1291,23 +1291,27 @@ body {
   .hdr-diamond { display: none; }
 }
 
-/* phones: the map moves below the buttons and is shown whole (the script in
-   _includes/header-journey.html frames it); bigger dots, labels hidden
-   (tap a point for its tooltip) */
+/* phones: one header, with the map behind the name and buttons like on a laptop.
+   The script in _includes/header-journey.html frames the map on the journey so the
+   whole route fits; dots are bigger, labels hidden (tap a point for its tooltip) */
 @media (max-width: 760px) {
-  .page-header-home { min-height: 0; }
-  .page-header-home .hdr-art {
-    position: relative;
-    inset: auto;
-    order: 99;
-    width: calc(100% + 2rem);
-    height: auto;
-    margin: 1.5rem -1rem -1rem;
+  /* text starts at a fixed spot; the map scales with screen width, and is placed so
+     Philadelphia and England sit in the gap between "Data Analyst" and the buttons,
+     and Gaborone and Makhanda sit below the buttons (checked at 320-430px widths) */
+  .page-header-home {
+    justify-content: flex-start;
+    padding-top: 3rem;
+    min-height: calc(12rem + 50vw);
   }
-  .hdr-art .map-dots { stroke-width: 4.6; stroke-opacity: 0.3; }
-  .hdr-art .route path { stroke-width: 2.6; stroke-dasharray: 7 8; }
-  .hdr-art .stop .dot { r: 7px; }
-  .hdr-art .stop .halo { r: 15px; }
+  .page-header-home .hdr-art {
+    top: calc(11rem - 15.59vw);
+    bottom: auto;
+    height: 76.47vw;
+  }
+  .hdr-art .map-dots { stroke-width: 4.4; stroke-opacity: 0.3; }
+  .hdr-art .route path { stroke-width: 2.4; stroke-dasharray: 7 8; }
+  .hdr-art .stop .dot { r: 6px; }
+  .hdr-art .stop .halo { r: 13px; }
   .hdr-art .stop .hit { r: 34px; }
   .hdr-art .stop text { display: none; }
 }

@@ -14,14 +14,15 @@
 <g class="stop stop-4" data-tip="Philadelphia, USA · Saint Joseph's University, 2021–present" aria-label="Philadelphia, USA · Saint Joseph's University, 2021–present" role="img"><circle class="hit" cx="747" cy="102" r="16"/><circle class="halo" cx="747" cy="102" r="9"/><circle class="dot" cx="747" cy="102" r="4"/><text x="735" y="106" text-anchor="end">39.95°N 75.17°W</text></g>
 </svg>
 <script>
-  /* Phones: the map sits below the buttons and is framed on the part of the world
-     the journey covers (the Americas to Africa), shown whole instead of cropped. */
+  /* Phones: the map stays behind the name and buttons, like on a laptop, but is
+     framed on the part of the world the journey covers (eastern US to southern Africa)
+     so every stop and the whole route fit on a narrow screen. */
   (function () {
     var map = document.querySelector('.hdr-art');
     var phone = window.matchMedia('(max-width: 760px)');
     function frame() {
-      map.setAttribute('viewBox', phone.matches ? '560 0 840 460' : '0 0 1920 460');
-      map.setAttribute('preserveAspectRatio', phone.matches ? 'xMidYMid meet' : 'xMidYMid slice');
+      map.setAttribute('viewBox', phone.matches ? '650 -30 680 520' : '0 0 1920 460');
+      map.setAttribute('preserveAspectRatio', phone.matches ? 'xMidYMin meet' : 'xMidYMid slice');
     }
     frame();
     if (phone.addEventListener) phone.addEventListener('change', frame); else phone.addListener(frame);
