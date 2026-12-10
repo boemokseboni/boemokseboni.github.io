@@ -1298,13 +1298,16 @@ body {
   /* text starts at a fixed spot; the map scales with screen width, and is placed so
      Philadelphia and England sit in the gap between "Data Analyst" and the buttons,
      and Gaborone and Makhanda sit below the buttons (checked at 320-430px widths) */
+  /* --hdr-pad is the space above the name. Change only this number to move the
+     header content up or down: the map and header height follow it automatically. */
   .page-header-home {
+    --hdr-pad: 1.25rem;
     justify-content: flex-start;
-    padding-top: 3rem;
-    min-height: calc(12rem + 50vw);
+    padding-top: var(--hdr-pad);
+    min-height: calc(var(--hdr-pad) + 9rem + 50vw);
   }
   .page-header-home .hdr-art {
-    top: calc(11rem - 15.59vw);
+    top: calc(var(--hdr-pad) + 8rem - 15.59vw);
     bottom: auto;
     height: 76.47vw;
   }
