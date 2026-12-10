@@ -74,10 +74,10 @@ permalink: /projects/
     <ul class="tags">
       <li tabindex="0" data-tip="General-purpose programming language widely used for data analysis, automation and machine learning. In this project, it pulled the SEC data, built every table and ran all the models.">Python</li>
       <li tabindex="0" data-tip="The SEC's public database of company filings, including machine-readable XBRL financial data. In this project, it supplied 17 years of quarterly financials for all five retailers.">SEC EDGAR / XBRL</li>
-      <li tabindex="0" data-tip="Predicting future values from past data that follows a pattern over time. In this project, four forecasting methods were tested on quarters they had not seen, then checked against Kohl's actual results.">Time-Series Forecasting</li>
+      <li tabindex="0" data-tip="Predicting future values from past data that follows a pattern over time. In this project, four forecasting methods were tested on quarters they had not seen, then checked against Kohl's actual results.">Time Series Forecasting</li>
       <li tabindex="0" data-tip="Running a model thousands of times with randomly varied inputs to see the range of likely outcomes. In this project, 25,000 runs tested whether Kohl's can afford its turnaround.">Monte Carlo Simulation</li>
       <li tabindex="0" data-tip="Projecting a company's revenue, profit, cash flow and debt under different scenarios. In this project, a three-year model and stress tests measured Kohl's financial capacity.">Financial Modeling</li>
-      <li tabindex="0" data-tip="Analyzing how a company competes and what it should prioritize. In this project, it shaped the peer grouping, the scorecard and the four ranked recommendations.">Competitive Strategy</li>
+      <li tabindex="0" data-tip="Comparing a company&#x27;s performance against its competitors on the same measures. In this project, Kohl&#x27;s was scored against Target, Macy&#x27;s, TJX and Ross on eight dimensions.">Competitive Benchmarking</li>
     </ul>
 
     <div class="proj-links">
