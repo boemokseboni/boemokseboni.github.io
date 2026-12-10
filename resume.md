@@ -81,6 +81,24 @@ permalink: /resume/
 
   <h2 class="cv-h" id="projects">Projects</h2>
 
+  <div class="cv-row"><span><b><a href="{{ '/projects/#kohls-strategy' | relative_url }}">Kohl's Corporation Strategic Research Analysis</a></b> – Competitive Strategy & Forecasting</span><span class="cv-date">Dec 2026</span></div>
+  <ul>
+    <li>Built a Python pipeline extracting 17 years of quarterly SEC XBRL financials (FY2009–2026) for Kohl's and four competitors, cross-checked against 10-K and 10-Q filings, and benchmarked all five on an eight-dimension scorecard where Kohl's ranked last (1.88/5) under every weighting tested, including 25,000 random weightings.</li>
+    <li>Validated Holt-Winters revenue forecasts out of sample (26.2% lower error than a seasonal baseline one quarter ahead), with both subsequently reported quarters landing inside the model's 80% ranges; stress-tested recommendations with a three-year financial model and a 25,000-run Monte Carlo simulation to rank four strategic priorities.</li>
+  </ul>
+
+  <div class="cv-row"><span><b><a href="{{ '/projects/#portfolio-automation' | relative_url }}">Portfolio Automation</a></b> – PowerShell Automation & Identity and Access Management</span><span class="cv-date">Dec 2026</span></div>
+  <ul>
+    <li>Built scheduled daily, weekly, and monthly investment portfolio dashboards in PowerShell that rebuild positions from brokerage transaction data (validated against an existing R model) and deliver HTML and PDF reports by email and phone push.</li>
+    <li>Applied IAM practices end to end: least-privilege Gmail API access through a send-only OAuth 2.0 scope, encrypted token storage, per-run audit logging, automated folder access reviews, and a redact mode that removes dollar amounts before any public copy is written.</li>
+  </ul>
+
+  <div class="cv-row"><span><b><a href="{{ '/projects/#white-cat-detector' | relative_url }}">White Cat Eating Image Detection</a></b> – Machine Learning & Computer Vision</span><span class="cv-date">Dec 2026</span></div>
+  <ul>
+    <li>Assembled and audited an 871-image dataset from five public sources and compared k-nearest neighbors, SVM, neural network, random forest, and MobileNetV2 transfer learning models using nested cross-validation.</li>
+    <li>Transfer learning performed best (F1 = 0.87, ROC-AUC = 0.90), but on unseen scenes no model beat a simple baseline, showing that a deployed system needs training images from its own camera.</li>
+  </ul>
+
   <div class="cv-row"><span><b><a href="{{ '/projects/#botswana-exports' | relative_url }}">Botswana Export Diversification Analysis</a></b> – Predictive Modeling & Economic Analysis</span><span class="cv-date">Aug 2026</span></div>
   <ul>
     <li>Built a multi-model forecasting framework in Python & SAS using 24 years of UN Comtrade data (98 product categories, 2,352 observations from 2000–2023) to evaluate long-term export momentum and concentration risk, training eight predictive models (including LASSO, SVM, and neural networks) to quantify credible non-diamond export growth opportunities in Botswana.</li>

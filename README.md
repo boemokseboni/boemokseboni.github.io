@@ -10,6 +10,32 @@ Source code for my portfolio site, built with Jekyll and GitHub Pages. The site'
 - **Skills** – full list of tools and methods
 - **Resume** – web version plus PDF
 
+## Repository layout
+
+```
+boemokseboni.github.io/
+├── index.md, projects.md, dashboards.md,    site pages (Home, Projects, Dashboards,
+│   skills.md, resume.md                     Skills, Resume)
+├── _config.yml                              Jekyll settings and the dashboards collection
+├── _data/navigation.yml                     navigation bar links
+├── _layouts/                                page templates (default, dashboard)
+├── _includes/                               shared pieces (head, header, dashboard card)
+├── _dashboards/                             one file per Tableau dashboard page
+├── assets/
+│   ├── css/style.scss                       site styles
+│   ├── images/                              project and About images
+│   └── favicon/                             browser and phone icons
+├── botswana-export-diversification/         paper, slides and notebooks
+├── diamond-pricing-analysis/                report and data-collection notebook
+├── kohls-strategic-analysis/                report (code lives in its own repo)
+├── r-quantmod-presentation/                 slides, R code and demo video
+├── white-cat-eating-detector/               report (code lives in its own repo)
+├── portfolio-dashboard-demo.html            Portfolio Automation live demo
+├── portfolio-reports.html                   OAuth app home page (Portfolio Automation)
+├── portfolio-reports-privacy.html           OAuth app privacy page (Portfolio Automation)
+└── Boemo_Seboni_Resume.pdf                  downloadable resume
+```
+
 ## Projects in this repository
 
 | Project | Tools | Folder |

@@ -21,29 +21,29 @@ layout: default
 
 ---
 
-## Featured Projects
+## Recent Projects
 
 <div class="featured-grid">
+
+<a class="feature-card" href="{{ '/projects/#kohls-strategy' | relative_url }}">
+  <img src="{{ '/assets/images/kohls_forecast_vs_actual.png' | relative_url }}" alt="Kohl's quarterly revenue: model forecasts versus reported results, both inside the 80% forecast ranges">
+  <span class="feature-meta">Python · In progress · Dec 2026</span>
+  <span class="feature-title">Kohl's Corporation: Stabilization, Not Yet Recovery</span>
+  <span class="feature-desc">Is Kohl's back-to-basics reset a real recovery, or a pause inside a longer decline?</span>
+</a>
+
+<a class="feature-card" href="{{ '/projects/#portfolio-automation' | relative_url }}">
+  <img src="{{ '/assets/images/portfolio_dashboard_preview.png' | relative_url }}" alt="Top of the automated weekly portfolio dashboard, with dollar amounts replaced by placeholders">
+  <span class="feature-meta">PowerShell · In progress · Dec 2026</span>
+  <span class="feature-title">Portfolio Automation: Scheduled Investment Reports Built with IAM Practices</span>
+  <span class="feature-desc">Can a portfolio report itself every day, with access to the data locked down from the start?</span>
+</a>
 
 <a class="feature-card" href="{{ '/projects/#white-cat-detector' | relative_url }}">
   <img src="{{ '/assets/images/white_cat_auc_gap.png' | relative_url }}" alt="Image classifiers compared on familiar vs. unseen scenes: every model scores lower on unseen scenes">
   <span class="feature-meta">Python · Dec 2026</span>
   <span class="feature-title">White Cat Eating Image Detection: A Comparison of Machine Learning Approaches for Camera Images</span>
   <span class="feature-desc">Can a model spot one cat's mealtimes from camera frames, even in a scene it has never seen?</span>
-</a>
-
-<a class="feature-card" href="{{ '/projects/#botswana-exports' | relative_url }}">
-  <img src="{{ '/assets/images/botswana_export_mix.png' | relative_url }}" alt="Botswana annual exports, diamonds vs. all other exports, 2000–2023">
-  <span class="feature-meta">Python & SAS Viya · Aug 2026</span>
-  <span class="feature-title">Forecasting Botswana's Export Diversification Opportunities</span>
-  <span class="feature-desc">Which non-diamond exports could grow, and how reliably can models spot them?</span>
-</a>
-
-<a class="feature-card" href="{{ '/projects/#diamond-pricing' | relative_url }}">
-  <img src="{{ '/assets/images/diamond_price_gap.png' | relative_url }}" alt="Natural vs lab-grown diamond prices by carat">
-  <span class="feature-meta">Python & JMP · Jul 2026</span>
-  <span class="feature-title">Beyond the 4Cs: Provenance, Production Method & Diamond Pricing</span>
-  <span class="feature-desc">Do origin and production method still move price once quality is controlled for?</span>
 </a>
 
 </div>
