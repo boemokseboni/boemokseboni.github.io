@@ -1636,3 +1636,401 @@ body {
 .dash-meta li.meta-progress i { color: #dce5ee; }
 
 .proj.proj-page { margin-top: 0.5rem; }
+
+/* =====================================================================
+   Dark mode
+   The theme button in the nav cycles Auto → Light → Dark. "Auto" follows the
+   visitor's device setting. A small script in _layouts/default.html sets
+   data-theme="dark" or "light" on <html> before the page draws, so there is
+   no white flash. Every rule below only applies when data-theme="dark".
+
+   Palette: deep versions of the light-mode slate blues, never black.
+     nav & footer #1f2832 · page #27323f · cards #303c4a · chips #3a4757
+     borders #445264 · text #e3eaf1 · muted text #b4c2d0 · links #9cc3e6
+   The first part is written by hand; the second part mirrors each light-mode
+   color rule above (cards, chips, borders, muted text) with its dark version.
+   ===================================================================== */
+
+/* theme button in the nav */
+.theme-toggle {
+  margin-left: 1.25rem;
+  padding: 0.25rem;
+  border: none;
+  background: none;
+  color: #dce5ee;
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.theme-toggle:hover { color: #ffffff; }
+
+@media (max-width: 760px) {
+  /* phones: the button sits just left of the ☰ menu button */
+  .theme-toggle { order: 2; margin-left: auto; font-size: 1.3rem; }
+  .nav-toggle { order: 3; margin-left: 0.75rem; }
+}
+
+html[data-theme="dark"] { color-scheme: dark; }
+
+/* page, text, nav, header and footer */
+html[data-theme="dark"] body,
+html[data-theme="dark"] .main-content { color: #d5dee8; }
+
+html[data-theme="dark"] .site-nav,
+html[data-theme="dark"] .nav-menu { background-color: #1f2832; }
+
+/* header: the light-mode slate gradient, deepened to sit with the page */
+html[data-theme="dark"] .page-header { background-image: linear-gradient(120deg, #2e3a47, #50637a); }
+
+html[data-theme="dark"] .site-footer-custom { background-color: #1f2832; }
+
+/* text elements from the base theme */
+html[data-theme="dark"] .main-content code {
+  background-color: #3a4757;
+  color: #e3eaf1;
+}
+
+html[data-theme="dark"] .main-content pre {
+  background-color: #2b3644;
+  border-color: #445264;
+}
+
+html[data-theme="dark"] .main-content blockquote {
+  color: #b4c2d0;
+  border-left-color: #506074;
+}
+
+html[data-theme="dark"] .main-content table th,
+html[data-theme="dark"] .main-content table td { border-color: #445264; }
+
+html[data-theme="dark"] .main-content hr { background-color: #445264; }
+
+/* tooltips */
+html[data-theme="dark"] .tip {
+  border-color: #506074;
+  background-color: #3a4757;
+  color: #eef3f8;
+  box-shadow: 0 6px 18px rgba(15, 20, 26, 0.45);
+}
+
+/* charts and screenshots have white backgrounds: dim them a little so they don't glare */
+html[data-theme="dark"] .proj-img img,
+html[data-theme="dark"] .pcard-thumb img,
+html[data-theme="dark"] .feature-card img,
+html[data-theme="dark"] .dash-thumb img { filter: brightness(0.92); }
+
+/* resume page: the floating section bar is see-through light grey in light mode */
+html[data-theme="dark"] .resume-actions { background-color: rgba(39, 50, 63, 0.94); }
+
+/* dark pill buttons ("Open PDF", "Open full screen on Tableau Public") flip to light pills */
+html[data-theme="dark"] .main-content a.cta-dark:hover { background-color: #ffffff; }
+
+/* keyboard-only "skip to content" link */
+html[data-theme="dark"] #skip-to-content { color: #9cc3e6; }
+
+/* ---- generated: dark versions of the color rules above ---- */
+
+html[data-theme="dark"] body {
+  background-color: #27323f;
+}
+
+html[data-theme="dark"] .main-content h1,
+html[data-theme="dark"] .main-content h2,
+html[data-theme="dark"] .main-content h3,
+html[data-theme="dark"] .main-content h4,
+html[data-theme="dark"] .main-content h5,
+html[data-theme="dark"] .main-content h6 {
+  color: #e6edf3;
+}
+
+html[data-theme="dark"] .main-content a {
+  color: #9cc3e6;
+}
+
+html[data-theme="dark"] .main-content a.project-link {
+  border: 1.5px solid #7d93a8;
+  background-color: #303c4a;
+  color: #9cc3e6;
+}
+
+html[data-theme="dark"] .main-content a.project-link:hover {
+  border-color: #9fb3c6;
+}
+
+html[data-theme="dark"] .skill-group .skill-label {
+  color: #e3eaf1;
+}
+
+html[data-theme="dark"] .skill-group .chip {
+  background-color: #3a4757;
+  color: #d8e1ea;
+}
+
+html[data-theme="dark"] .core-skills .skill-label {
+  color: #e3eaf1;
+}
+
+html[data-theme="dark"] .core-skills .chip {
+  background-color: #3a4757;
+  color: #d8e1ea;
+}
+
+html[data-theme="dark"] .main-content a.feature-card {
+  border: 1px solid #445264;
+  background-color: #303c4a;
+  color: #e3eaf1;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+}
+
+html[data-theme="dark"] .main-content a.feature-card:hover {
+  border-color: #7d93a8;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.30);
+}
+
+html[data-theme="dark"] .feature-card img {
+  border-bottom: 1px solid #445264;
+  background-color: #303c4a;
+}
+
+html[data-theme="dark"] .feature-meta {
+  color: #9fb0c1;
+}
+
+html[data-theme="dark"] .feature-desc {
+  color: #a8b7c6;
+}
+
+html[data-theme="dark"] .proj {
+  border: 1px solid #445264;
+  background-color: #303c4a;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+}
+
+html[data-theme="dark"] .main-content a.proj-img {
+  border-right: 1px solid #445264;
+  background-color: #2b3644;
+}
+
+html[data-theme="dark"] .proj-meta {
+  color: #9fb0c1;
+}
+
+html[data-theme="dark"] .main-content .proj-title {
+  border-left: 5px solid #7d93a8;
+  color: #e3eaf1;
+}
+
+html[data-theme="dark"] .proj-note {
+  color: #9fb0c1;
+}
+
+@media (max-width: 760px) {
+  html[data-theme="dark"] .main-content a.proj-img {
+    border-bottom: 1px solid #445264;
+  }
+}
+
+html[data-theme="dark"] .tags li {
+  border: 1.5px solid #506074;
+  background-color: #27323f;
+  color: #d8e1ea;
+}
+
+html[data-theme="dark"] .tags li:hover,
+html[data-theme="dark"] .tags li:focus-visible {
+  border-color: #9fb3c6;
+  background-color: #3a4757;
+}
+
+html[data-theme="dark"] .viz-frame {
+  border: 1px solid #445264;
+}
+
+html[data-theme="dark"] .main-content a.cta-dark {
+  background-color: #dce5ee;
+  color: #1f2832;
+}
+
+html[data-theme="dark"] .paper {
+  border: 1px solid #445264;
+  background-color: #303c4a;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.20);
+  color: #eef3f8;
+}
+
+html[data-theme="dark"] .paper .cv-name {
+  color: #e3eaf1;
+}
+
+html[data-theme="dark"] .main-content .paper h2.cv-h {
+  border-bottom: 1.5px solid #dce5ee;
+  color: #e6edf3;
+}
+
+html[data-theme="dark"] .chip[data-tip]:hover,
+html[data-theme="dark"] .chip[data-tip]:focus-visible {
+  background-color: #445264;
+}
+
+html[data-theme="dark"] .skills-hint {
+  color: #a8b7c6;
+}
+
+html[data-theme="dark"] .cv-note {
+  border-left: 4px solid #7d93a8;
+  background-color: #27323f;
+  color: #d8e1ea;
+}
+
+html[data-theme="dark"] .cv-role {
+  color: #a8b7c6;
+}
+
+html[data-theme="dark"] .resume-actions {
+  border: 1px solid #445264;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+}
+
+html[data-theme="dark"] .main-content .cv-jump a {
+  color: #d8e1ea;
+}
+
+html[data-theme="dark"] .main-content .cv-jump a.active {
+  background-color: #dce5ee;
+  color: #1f2832;
+}
+
+html[data-theme="dark"] .main-content a.dash-preview {
+  border: 1px solid #445264;
+  background-color: #303c4a;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+}
+
+html[data-theme="dark"] .dash-preview .dash-cta {
+  background-color: #dce5ee;
+  color: #1f2832;
+}
+
+html[data-theme="dark"] .main-content a.dash-preview:hover {
+  border-color: #7d93a8;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.30);
+}
+
+html[data-theme="dark"] .proj-filter .filter-label {
+  color: #a8b7c6;
+}
+
+html[data-theme="dark"] .proj-filter button {
+  border: 1.5px solid #506074;
+  background-color: #303c4a;
+  color: #d8e1ea;
+}
+
+html[data-theme="dark"] .proj-filter button:hover {
+  border-color: #9fb3c6;
+}
+
+html[data-theme="dark"] .proj-filter button[aria-pressed="true"] {
+  border-color: #dce5ee;
+  background-color: #dce5ee;
+  color: #1f2832;
+}
+
+html[data-theme="dark"] .proj-filter .filter-count {
+  color: #9fb0c1;
+}
+
+html[data-theme="dark"] .about-photo {
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.36), 0 20px 44px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme="dark"] .main-content p.dash-intro {
+  color: #b4c2d0;
+}
+
+html[data-theme="dark"] .main-content a.dash-card {
+  border: 1px solid #445264;
+  background-color: #303c4a;
+  color: #e3eaf1;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+}
+
+html[data-theme="dark"] .main-content a.dash-card:hover,
+html[data-theme="dark"] .main-content a.dash-card:focus-visible {
+  border-color: #7d93a8;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.30);
+}
+
+html[data-theme="dark"] .dash-thumb {
+  border-bottom: 1px solid #445264;
+  background-color: #2b3644;
+}
+
+html[data-theme="dark"] .dash-kicker {
+  color: #9fb0c1;
+}
+
+html[data-theme="dark"] .dash-card-desc {
+  color: #b4c2d0;
+}
+
+html[data-theme="dark"] .dash-meta li {
+  background-color: #3a4757;
+  color: #d8e1ea;
+}
+
+html[data-theme="dark"] .dash-meta li i {
+  color: #a8b7c6;
+}
+
+html[data-theme="dark"] .main-content p.dash-tip {
+  color: #a8b7c6;
+}
+
+html[data-theme="dark"] .dash-more {
+  border-top: 1px solid #445264;
+}
+
+html[data-theme="dark"] .main-content a.pcard {
+  border: 1px solid #445264;
+  background-color: #303c4a;
+  color: #e3eaf1;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+}
+
+html[data-theme="dark"] .main-content a.pcard:hover,
+html[data-theme="dark"] .main-content a.pcard:focus-visible {
+  border-color: #7d93a8;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.30);
+}
+
+html[data-theme="dark"] .pcard-thumb {
+  border-bottom: 1px solid #445264;
+  background-color: #303c4a;
+}
+
+html[data-theme="dark"] .pcard-badge {
+  background-color: #dce5ee;
+  color: #1f2832;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme="dark"] .pcard-desc {
+  color: #b4c2d0;
+}
+
+html[data-theme="dark"] .pcard-tools span {
+  background-color: #3a4757;
+  color: #d8e1ea;
+}
+
+html[data-theme="dark"] .main-content p.filter-empty {
+  color: #a8b7c6;
+}
+
+html[data-theme="dark"] .dash-meta li.meta-progress {
+  background-color: #dce5ee;
+  color: #1f2832;
+}
+
