@@ -2065,6 +2065,15 @@ html[data-theme="dark"] .dash-meta li.meta-progress {
   margin-top: 1.1rem;
 }
 
+/* Desktop: the content is centered in the header, so this empty space under
+   the buttons lifts the text block by half of it (about 24px), keeping the
+   buttons clear of the Gaborone label. */
+@media (min-width: 761px) {
+  .page-header-home .header-ctas {
+    margin-bottom: 3rem;
+  }
+}
+
 /* Phones: the pitch and status lines push the buttons down by --hdr-extra,
    so the map and the header height move down by the same amount. This keeps
    Philadelphia and England in the gap above the buttons, as before.
@@ -2072,7 +2081,8 @@ html[data-theme="dark"] .dash-meta li.meta-progress {
    --hdr-extra by the added height. */
 @media (max-width: 760px) {
   .page-header-home {
-    --hdr-extra: 3.95rem;
+    --hdr-lift: calc(10px + (100vw - 390px) * 0.108);  /* the route's arc rises as the screen widens */
+    --hdr-extra: calc(3.95rem + var(--hdr-lift));
     min-height: calc(var(--hdr-pad) + 9rem + 50vw + var(--hdr-extra));
   }
   .page-header-home .hdr-art {
@@ -2087,6 +2097,6 @@ html[data-theme="dark"] .dash-meta li.meta-progress {
     font-size: 0.75rem;
   }
   .page-header-home .header-ctas {
-    margin-top: 3.5rem;   /* leaves the same gap for the map points as before */
+    margin-top: calc(3.5rem + var(--hdr-lift));   /* keeps the map points and route clear of the text */
   }
 }
