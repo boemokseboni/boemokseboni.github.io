@@ -2034,3 +2034,59 @@ html[data-theme="dark"] .dash-meta li.meta-progress {
   color: #1f2832;
 }
 
+
+/* ---------- Home header: pitch line and availability ----------
+   Text lives in index.md front matter (pitch:, status:). */
+.page-header .hdr-pitch {
+  margin: -1rem auto 0.6rem;
+  max-width: 36rem;
+  font-family: 'Lato', sans-serif;
+  font-size: 1.15rem;
+  line-height: 1.4;
+  color: #ffffff;
+  opacity: 0.92;
+}
+
+.page-header .hdr-status {
+  display: inline-block;
+  align-self: center;
+  margin: 0;
+  padding: 0.2rem 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  background: rgba(30, 40, 50, 0.18);
+  font-family: 'Lato', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  color: #dce5ee;
+}
+
+.page-header-home .header-ctas {
+  margin-top: 1.1rem;
+}
+
+/* Phones: the pitch and status lines push the buttons down by --hdr-extra,
+   so the map and the header height move down by the same amount. This keeps
+   Philadelphia and England in the gap above the buttons, as before.
+   If the pitch or status text gets longer and wraps on phones, raise
+   --hdr-extra by the added height. */
+@media (max-width: 760px) {
+  .page-header-home {
+    --hdr-extra: 3.95rem;
+    min-height: calc(var(--hdr-pad) + 9rem + 50vw + var(--hdr-extra));
+  }
+  .page-header-home .hdr-art {
+    top: calc(var(--hdr-pad) + 8rem + var(--hdr-extra) - 15.59vw);
+  }
+  .page-header .hdr-pitch {
+    margin: -1.4rem auto 0.45rem;
+    font-size: 1rem;
+  }
+  .page-header .hdr-status {
+    padding: 0.15rem 0.7rem;
+    font-size: 0.75rem;
+  }
+  .page-header-home .header-ctas {
+    margin-top: 3.5rem;   /* leaves the same gap for the map points as before */
+  }
+}

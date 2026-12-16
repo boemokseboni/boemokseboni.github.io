@@ -96,6 +96,8 @@
       <h1 class="project-name">{{ page.title | default: site.title | default: site.github.repository_name }}</h1>
       <h2 class="project-tagline">{{ page.description | default: site.description | default: site.github.project_tagline }}</h2>
       {% if page.url == "/" %}
+        {% if page.pitch %}<p class="hdr-pitch">{{ page.pitch }}</p>{% endif %}
+        {% if page.status %}<p class="hdr-status">{{ page.status }}</p>{% endif %}
         <div class="header-ctas">
           <a href="{{ '/projects/' | relative_url }}" class="cta cta-primary">View Projects</a>
           <a href="{{ '/resume/' | relative_url }}" class="cta">View Resume</a>

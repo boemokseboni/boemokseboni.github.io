@@ -1,5 +1,7 @@
 ---
 layout: default
+pitch: "I turn raw public data into clear decisions."
+status: "M.S. May 2027 · Open to full-time analyst roles"
 ---
 
 <div class="about-grid">
