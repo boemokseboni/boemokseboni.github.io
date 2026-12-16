@@ -1,5 +1,5 @@
 ---
-title: 'Beyond the 4Cs: Provenance, Production Method & Diamond Pricing'
+title: 'The Price of Provenance: Origin, Production Method & Diamond Value'
 description: 'A statistical study of how origin and production method affect diamond prices.'
 date: 2026-07-01
 type: academic

@@ -1,5 +1,5 @@
 ---
-title: 'Portfolio Automation: Scheduled Investment Reports Built with IAM Practices'
+title: 'Portfolio Automation: Secure, Scheduled Investment Reports'
 description: 'Automated investment portfolio reports in PowerShell, built with identity and access management practices.'
 date: 2026-12-09
 type: personal

@@ -43,11 +43,11 @@ boemokseboni.github.io/
 | Project | Tools | Folder |
 |---|---|---|
 | Kohl's Corporation: Stabilization, Not Yet Recovery (report) | Python, SEC EDGAR / XBRL | [`kohls-strategic-analysis/`](kohls-strategic-analysis/) |
-| White Cat Eating Image Detection (report) | Python, scikit-learn, TensorFlow | [`white-cat-eating-detector/`](white-cat-eating-detector/) |
+| White Cat Eating Detection: Comparing Image Classifiers (report) | Python, scikit-learn, TensorFlow | [`white-cat-eating-detector/`](white-cat-eating-detector/) |
 | Vocabulary Crossword Game in R (report) | R, Shiny | [`vocabulary-crossword/`](vocabulary-crossword/) |
-| Forecasting Botswana's Export Diversification Opportunities | Python, SAS Viya, UN Comtrade API | [`botswana-export-diversification/`](botswana-export-diversification/) |
+| Beyond Diamonds: Forecasting Botswana's Export Opportunities | Python, SAS Viya, UN Comtrade API | [`botswana-export-diversification/`](botswana-export-diversification/) |
 | Stock & Economic Data Analysis with quantmod | R, quantmod, Yahoo Finance, FRED | [`r-quantmod-presentation/`](r-quantmod-presentation/) |
-| Beyond the 4Cs: Provenance, Production Method & Diamond Pricing | Python, JMP | [`diamond-pricing-analysis/`](diamond-pricing-analysis/) |
+| The Price of Provenance: Origin, Production Method & Diamond Value | Python, JMP | [`diamond-pricing-analysis/`](diamond-pricing-analysis/) |
 | Portfolio Automation live demo (redacted dashboard) | PowerShell, HTML/CSS | [`portfolio-dashboard-demo.html`](portfolio-dashboard-demo.html) |
 
 ## Projects with their own repositories

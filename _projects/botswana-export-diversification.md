@@ -1,5 +1,5 @@
 ---
-title: Forecasting Botswana's Export Diversification Opportunities
+title: 'Beyond Diamonds: Forecasting Botswana''s Export Opportunities'
 description: 'Forecasting which non-diamond exports could diversify Botswana''s economy.'
 date: 2026-08-01
 type: academic

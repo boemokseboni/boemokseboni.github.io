@@ -1,5 +1,5 @@
 ---
-title: 'White Cat Eating Image Detection: A Comparison of Machine Learning Approaches for Camera Images'
+title: 'White Cat Eating Detection: Comparing Image Classifiers'
 description: 'Machine learning models that detect when a cat is eating from camera images.'
 date: 2026-12-09
 type: academic
