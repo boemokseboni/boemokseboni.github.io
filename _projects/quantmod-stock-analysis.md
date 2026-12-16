@@ -1,7 +1,7 @@
 ---
 title: Stock & Economic Data Analysis with quantmod
-description: 'A walkthrough of R''s quantmod package: pulling live stock and economic data, then charting prices, moving averages and returns.'
-order: 5
+description: 'Pulling and charting stock and economic data in R with the quantmod package.'
+date: 2026-10-01
 type: academic
 status: complete
 meta: R · Oct 2026
@@ -11,8 +11,12 @@ topics:
 - Finance & Investing
 image: /assets/images/quantmod_msft_2020.png
 image_alt: Microsoft's 2020 stock price chart with 20- and 50-day moving averages and trading volume.
-summary: 'A walkthrough of R''s quantmod package: pulling live stock and economic data, then charting prices, moving averages and returns.'
+summary: 'Pulling and charting stock and economic data in R with the quantmod package.'
 old_id: quantmod
+card_tags:
+- Yahoo Finance
+- FRED
+- Moving Averages
 ---
 
 <p>A walkthrough of the <strong>quantmod</strong> package, a financial modeling tool for R. The project pulls live data from Yahoo Finance and the Federal Reserve (FRED), then explores and visualizes it:</p>

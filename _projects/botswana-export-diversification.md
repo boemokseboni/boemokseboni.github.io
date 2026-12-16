@@ -1,7 +1,7 @@
 ---
 title: Forecasting Botswana's Export Diversification Opportunities
-description: Which non-diamond exports show the strongest growth potential for Botswana, and how reliably can predictive models identify them?
-order: 4
+description: 'Forecasting which non-diamond exports could diversify Botswana''s economy.'
+date: 2026-08-01
 type: academic
 status: complete
 meta: Python & SAS Viya · Aug 2026
@@ -9,13 +9,17 @@ tools:
 - Python
 - SAS
 topics:
-- Economics
-- Forecasting
+- Business & Economics
 - Machine Learning
+- Statistics & Forecasting
 image: /assets/images/botswana_export_mix.png
 image_alt: 'Stacked bar chart of Botswana''s annual exports, 2000–2023: diamonds and precious stones made up 64–91% of the total every year.'
-summary: Which non-diamond exports show the strongest growth potential for Botswana, and how reliably can predictive models identify them?
+summary: 'Forecasting which non-diamond exports could diversify Botswana''s economy.'
 old_id: botswana-exports
+card_tags:
+- API Data Collection
+- LASSO
+- Out-of-Sample Validation
 ---
 
 <p>Diamonds make up roughly 80% of Botswana's export earnings, and a weakening diamond market has exposed how little the economy is diversified. This project asks which non-diamond export categories show the strongest potential for growth, and how reliably predictive models can identify them.</p>

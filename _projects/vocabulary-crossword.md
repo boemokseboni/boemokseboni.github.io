@@ -1,7 +1,7 @@
 ---
 title: Vocabulary Crossword Game in R
-description: An interactive crossword game built entirely in R, with a word bank pulled from two web APIs, statistical analysis of word difficulty and 500 generated puzzles.
-order: 2.5
+description: 'A vocabulary crossword game built in R and Shiny, from word data to playable app.'
+date: 2026-12-16
 type: academic
 status: complete
 meta: R & Shiny · Dec 2026
@@ -9,12 +9,15 @@ tools:
 - R
 - Shiny
 topics:
-- Statistics
-- Text Mining
+- Statistics & Forecasting
 image: /assets/images/vocab_crossword_solved.png
 image_alt: A solved Medium-level crossword in the Shiny app, with the solving time and the Learn the words panel showing each answer's meaning, example and origin.
-summary: An interactive crossword game built entirely in R, with a word bank pulled from two web APIs, statistical analysis of word difficulty and 500 generated puzzles.
+summary: 'A vocabulary crossword game built in R and Shiny, from word data to playable app.'
 old_id: vocabulary-crossword
+card_tags:
+- Web APIs
+- Text Mining
+- Clustering
 ---
 
 <p>A vocabulary-building crossword game built entirely in R, from collecting the data to the finished app. Easy, Medium and Hard puzzles share the same clues but use progressively rarer answers: "a residence, dwelling or habitation" is HOME on Easy, ABODE on Medium and DOMICILE on Hard. Every solved puzzle ends with a panel that teaches each answer's meaning, an example, its origin and its first known use.</p>

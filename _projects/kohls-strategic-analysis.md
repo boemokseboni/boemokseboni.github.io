@@ -1,7 +1,7 @@
 ---
 title: 'Kohl''s Corporation: Stabilization, Not Yet Recovery'
-description: Is Kohl's back-to-basics reset a real recovery? A strategic research report benchmarking Kohl's against four rivals, built on SEC filing data.
-order: 2
+description: 'A strategic research report on Kohl''s turnaround, benchmarked against four retail rivals.'
+date: 2026-12-10
 type: personal
 status: in-progress
 status_note: Version 1 published
@@ -9,13 +9,17 @@ meta: Python · Dec 2026
 tools:
 - Python
 topics:
-- Business Strategy
 - Finance & Investing
-- Forecasting
+- Business & Economics
+- Statistics & Forecasting
 image: /assets/images/kohls_forecast_vs_actual.png
 image_alt: 'Chart comparing the model''s forecasts of Kohl''s quarterly revenue with the reported results: Q2 FY2026 forecast $3.36 billion, actual $3.52 billion; Q3 FY2026 forecast $3.45 billion, actual $3.64 billion; both actuals fall inside the 80% forecast ranges.'
-summary: Is Kohl's back-to-basics reset a real recovery? A strategic research report benchmarking Kohl's against four rivals, built on SEC filing data.
+summary: 'A strategic research report on Kohl''s turnaround, benchmarked against four retail rivals.'
 old_id: kohls-strategy
+card_tags:
+- SEC EDGAR / XBRL
+- Forecasting
+- Monte Carlo
 ---
 
 <p>Is Kohl's "back-to-basics" reset under a new CEO a real recovery, or a pause inside a longer decline? A strategic research report benchmarking Kohl's against Target, Macy's, TJX and Ross, built on financial data pulled directly from SEC filings.</p>

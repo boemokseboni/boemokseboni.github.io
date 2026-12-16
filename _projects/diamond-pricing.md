@@ -1,7 +1,7 @@
 ---
 title: 'Beyond the 4Cs: Provenance, Production Method & Diamond Pricing'
-description: Do origin and production method (natural vs. lab-grown) still affect a diamond's price once its physical quality is accounted for?
-order: 6
+description: 'A statistical study of how origin and production method affect diamond prices.'
+date: 2026-07-01
 type: academic
 status: complete
 meta: Python & JMP · Jul 2026
@@ -9,12 +9,16 @@ tools:
 - Python
 - JMP
 topics:
-- Statistics
-- Economics
+- Business & Economics
+- Statistics & Forecasting
 image: /assets/images/diamond_price_gap.png
 image_alt: 'Median listing price by carat band, natural vs. lab-grown diamonds: the natural premium grows from 1.9 times to 8.1 times as carat size increases.'
-summary: Do origin and production method (natural vs. lab-grown) still affect a diamond's price once its physical quality is accounted for?
+summary: 'A statistical study of how origin and production method affect diamond prices.'
 old_id: diamond-pricing
+card_tags:
+- Web Scraping
+- Regression
+- PCA
 ---
 
 <p>Is a diamond's price really just carat, cut, color, and clarity? This project tests whether a diamond's country of origin and production method (natural vs. lab-grown) still affect price once its physical quality is accounted for, a question with real consequences for diamond-dependent economies like Botswana.</p>

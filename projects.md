@@ -8,8 +8,9 @@ permalink: /projects/
   Every project is one file in _projects/. To add one, copy an existing file,
   change the front matter and write-up, and it appears here automatically.
   type: personal or academic · status: in-progress or complete · topics feed the filter.
+  date: YYYY-MM-DD sets the order (newest first) · card_tags: the three tags on the card.
 {%- endcomment -%}
-{% assign all = site.projects | sort: "order" %}
+{% assign all = site.projects | sort: "date" | reverse %}
 {% assign personal = all | where: "type", "personal" %}
 {% assign academic = all | where: "type", "academic" %}
 

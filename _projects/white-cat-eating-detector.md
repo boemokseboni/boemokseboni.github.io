@@ -1,7 +1,7 @@
 ---
 title: 'White Cat Eating Image Detection: A Comparison of Machine Learning Approaches for Camera Images'
-description: Can a model tell from one camera frame when the white cat is eating, and does it still work in a scene it has never seen?
-order: 3
+description: 'Machine learning models that detect when a cat is eating from camera images.'
+date: 2026-12-09
 type: academic
 status: complete
 meta: Python · Dec 2026
@@ -11,8 +11,12 @@ topics:
 - Machine Learning
 image: /assets/images/white_cat_auc_gap.png
 image_alt: 'Dot chart of eight image classifiers: every model separates eating from not eating better on familiar scenes (ROC-AUC 0.75–0.90) than on unseen scenes (0.56–0.77), with transfer learning highest in both.'
-summary: Can a model tell from one camera frame when the white cat is eating, and does it still work in a scene it has never seen?
+summary: 'Machine learning models that detect when a cat is eating from camera images.'
 old_id: white-cat-detector
+card_tags:
+- Transfer Learning
+- Image Classification
+- Cross-Validation
 ---
 
 <p>A household has a white cat, a black cat and a camera on their food bowl. Can a model tell from a single frame when the white cat is eating, without being fooled by the white cat sitting beside the bowl, the black cat eating from it, or an empty scene? And does it still work in a scene it has never seen?</p>

@@ -31,8 +31,21 @@ layout: default
 <section class="dash-more" aria-labelledby="more-projects">
   <h2 id="more-projects">More projects</h2>
   <div class="pgrid pgrid-compact">
-    {% assign all = site.projects | sort: "order" %}
-    {% for p in all %}{% unless p.url == page.url %}{% include project-card.html p=p %}{% endunless %}{% endfor %}
+    {%- comment -%}
+      Three projects: the ones sharing the most topics with this page come first,
+      and ties go to the newest (by date).
+    {%- endcomment -%}
+    {% assign all = site.projects | sort: "date" | reverse %}
+    {% assign shown = 0 %}
+    {% for score in (0..6) reversed %}
+      {% for p in all %}
+        {% if shown < 3 and p.url != page.url %}
+          {% assign s = 0 %}
+          {% for t in p.topics %}{% if page.topics contains t %}{% assign s = s | plus: 1 %}{% endif %}{% endfor %}
+          {% if s == score %}{% include project-card.html p=p %}{% assign shown = shown | plus: 1 %}{% endif %}
+        {% endif %}
+      {% endfor %}
+    {% endfor %}
   </div>
   <a class="more-link" href="{{ '/projects/' | relative_url }}">Back to all projects →</a>
 </section>

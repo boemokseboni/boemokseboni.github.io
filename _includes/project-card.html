@@ -8,6 +8,6 @@
     <span class="dash-kicker">{% if include.p.type == 'personal' %}Personal{% else %}Academic{% endif %} · {{ include.p.meta }}</span>
     <span class="pcard-title">{{ include.p.title }}</span>
     <span class="pcard-desc">{{ include.p.summary }}</span>
-    <span class="pcard-tools">{% for t in include.p.tools %}<span>{{ t }}</span>{% endfor %}</span>
+    <span class="pcard-tools">{% assign tags = include.p.card_tags | default: include.p.tools %}{% for t in tags %}<span>{{ t }}</span>{% endfor %}</span>
   </span>
 </a>

@@ -1,7 +1,7 @@
 ---
 title: 'Portfolio Automation: Scheduled Investment Reports Built with IAM Practices'
-description: Scheduled dashboards of my investment portfolio, built in PowerShell and delivered by email, PDF and phone, with Identity & Access Management practices built in.
-order: 1
+description: 'Automated investment portfolio reports in PowerShell, built with identity and access management practices.'
+date: 2026-12-09
 type: personal
 status: in-progress
 status_note: Phase 1 of 6 complete
@@ -10,11 +10,14 @@ tools:
 - PowerShell
 topics:
 - Finance & Investing
-- Automation
 image: /assets/images/portfolio_dashboard_preview.png
 image_alt: 'Top of the weekly portfolio dashboard: a public-preview banner, the weekly change with dollar amounts blurred, comparison with VTI, gain versus deposits and an action items panel showing nothing to do this week.'
-summary: Scheduled dashboards of my investment portfolio, built in PowerShell and delivered by email, PDF and phone, with Identity & Access Management practices built in.
+summary: 'Automated investment portfolio reports in PowerShell, built with identity and access management practices.'
 old_id: portfolio-automation
+card_tags:
+- OAuth 2.0
+- IAM
+- Task Scheduler
 ---
 
 <p>Scheduled daily, weekly and monthly dashboards of my personal investment portfolio, built in PowerShell and delivered by email, PDF and phone push. Each report separates what needs action from what is just good to know, judged against my own allocation rules. The project doubles as hands-on Identity &amp; Access Management practice.</p>
