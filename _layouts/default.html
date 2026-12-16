@@ -326,17 +326,16 @@
         show();
       })();
 
-      /* ---- Projects: filter bar ----
-         "Show" filters by kind (Personal / Academic) and status (In progress).
-         "Topic" buttons are collected from every card's data-topics, so a new
-         project's topics appear in the bar automatically. Both filters combine. */
+      /* ---- Projects: topic filter ----
+         The Topic buttons are collected from every card's data-topics, so a new
+         project's topics appear in the bar automatically. A card shows only if
+         it has the chosen topic. */
       (function () {
         var bar = document.querySelector('.proj-filter');
         var cards = document.querySelectorAll('.proj-group .pcard');
         if (!bar || !cards.length) return;
-        var showRow = bar.querySelector('[data-filter="show"]');
         var topicRow = bar.querySelector('[data-filter="topic"]');
-        var state = { show: 'All', topic: 'All' };
+        var state = { topic: 'All' };
         var topics = [];
         cards.forEach(function (c) {
           c.dataset.topics.split('|').forEach(function (t) { if (t && topics.indexOf(t) === -1) topics.push(t); });
@@ -345,12 +344,7 @@
         var count = document.createElement('span');
         count.className = 'filter-count';
         function matches(c) {
-          var s = state.show === 'All' ||
-            (state.show === 'Personal' && c.dataset.type === 'personal') ||
-            (state.show === 'Academic' && c.dataset.type === 'academic') ||
-            (state.show === 'In progress' && c.dataset.status === 'in-progress');
-          var t = state.topic === 'All' || c.dataset.topics.split('|').indexOf(state.topic) !== -1;
-          return s && t;
+          return state.topic === 'All' || c.dataset.topics.split('|').indexOf(state.topic) !== -1;
         }
         function apply() {
           var shown = 0;
@@ -361,7 +355,7 @@
           });
           var empty = document.querySelector('.filter-empty');
           if (empty) empty.hidden = shown > 0;
-          var all = state.show === 'All' && state.topic === 'All';
+          var all = state.topic === 'All';
           count.textContent = all ? '' : shown + (shown === 1 ? ' project' : ' projects');
         }
         function make(row, key, label) {
@@ -376,7 +370,6 @@
           });
           row.appendChild(b);
         }
-        ['All', 'Personal', 'Academic', 'In progress'].forEach(function (l) { make(showRow, 'show', l); });
         make(topicRow, 'topic', 'All');
         topics.forEach(function (t) { make(topicRow, 'topic', t); });
         topicRow.appendChild(count);

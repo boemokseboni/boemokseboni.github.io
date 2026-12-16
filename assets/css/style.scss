@@ -1545,7 +1545,8 @@ body {
   text-decoration: none;
 }
 
-.pcard[hidden] { display: none; }
+.pcard[hidden],
+.main-content a.pcard[hidden] { display: none; }   /* must beat ".main-content a.pcard { display: flex }" or filtered-out cards stay visible */
 
 .pcard-thumb {
   position: relative;

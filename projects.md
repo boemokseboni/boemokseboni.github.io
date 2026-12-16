@@ -16,7 +16,6 @@ permalink: /projects/
 
 <!-- Filter bar: the Topic buttons are built automatically from each project's topics -->
 <div class="proj-filter" role="group" aria-label="Filter projects">
-  <div class="filter-row" data-filter="show"><span class="filter-label">Show</span></div>
   <div class="filter-row" data-filter="topic"><span class="filter-label">Topic</span></div>
 </div>
 
