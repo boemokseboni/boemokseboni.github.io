@@ -2100,3 +2100,13 @@ html[data-theme="dark"] .dash-meta li.meta-progress {
     margin-top: calc(3.5rem + var(--hdr-lift));   /* keeps the map points and route clear of the text */
   }
 }
+
+/* Desktop: shrink the name's box to the width of the text (it looks the same),
+   so the box no longer sits over the Philadelphia point and blocks its tooltip. */
+@media (min-width: 761px) {
+  .page-header-home .project-name {
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
