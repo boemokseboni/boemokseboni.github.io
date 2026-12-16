@@ -2110,3 +2110,97 @@ html[data-theme="dark"] .dash-meta li.meta-progress {
     margin-right: auto;
   }
 }
+
+/* =====================================================================
+   Home: "Projects" carousel (continuous slow scroll)
+   Markup in _includes/project-marquee.html. Speed: --sec-per-card.
+   ===================================================================== */
+.proj-marquee {
+  --card-w: 300px;
+  --card-gap: 1.25rem;
+  --sec-per-card: 4.5s;
+  margin: 1rem 0 0.5rem;
+}
+
+.marquee-viewport {
+  overflow: hidden;
+  padding: 6px 0 16px;            /* room for the hover lift and shadow */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
+          mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll calc(var(--count) * var(--sec-per-card)) linear infinite;
+}
+
+.marquee-set {
+  display: flex;
+  gap: var(--card-gap);
+  padding-right: var(--card-gap);  /* same gap where the two copies meet */
+}
+
+.marquee-set .pcard {
+  flex: 0 0 var(--card-w);
+  width: var(--card-w);
+}
+
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* Stops while the pointer is over it, while a card has keyboard focus,
+   while a finger is on it (phones), or after the Pause button */
+.marquee-viewport:hover .marquee-track,
+.marquee-viewport:focus-within .marquee-track,
+.proj-marquee.is-touched .marquee-track,
+.proj-marquee.is-paused .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.marquee-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.8rem;
+  border: 1px solid #c5d0db;
+  border-radius: 999px;
+  background: transparent;
+  color: #4a5866;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.marquee-toggle:hover,
+.marquee-toggle:focus-visible {
+  border-color: #7d93a8;
+  color: #2f3a45;
+}
+
+html[data-theme="dark"] .marquee-toggle {
+  border-color: #4a5868;
+  color: #c9d3dd;
+}
+
+@media (max-width: 560px) {
+  .proj-marquee { --card-w: 260px; }
+}
+
+/* Visitors who ask their device for less motion: no automatic scrolling.
+   The cards become a row they can swipe or scroll through themselves. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+  .marquee-viewport { overflow-x: auto; }
+  .marquee-set[aria-hidden="true"],
+  .marquee-toggle { display: none; }
+}

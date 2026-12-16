@@ -23,34 +23,9 @@ status: "M.S. May 2027 · Open to full-time analyst roles"
 
 ---
 
-## Recent Projects
+## Projects
 
-<div class="featured-grid">
-
-<a class="feature-card" href="{{ '/projects/kohls-strategic-analysis/' | relative_url }}">
-  <img src="{{ '/assets/images/kohls_forecast_vs_actual.png' | relative_url }}" alt="Kohl's quarterly revenue: model forecasts versus reported results, both inside the 80% forecast ranges">
-  <span class="feature-meta">Python · In progress · Dec 2026</span>
-  <span class="feature-title">Kohl's Corporation: Stabilization, Not Yet Recovery</span>
-  <span class="feature-desc">A strategic research report on Kohl's turnaround, benchmarked against four retail rivals.</span>
-</a>
-
-<a class="feature-card" href="{{ '/projects/portfolio-automation/' | relative_url }}">
-  <img src="{{ '/assets/images/portfolio_dashboard_preview.png' | relative_url }}" alt="Top of the automated weekly portfolio dashboard, with dollar amounts replaced by placeholders">
-  <span class="feature-meta">PowerShell · In progress · Dec 2026</span>
-  <span class="feature-title">Portfolio Automation: Scheduled Investment Reports Built with IAM Practices</span>
-  <span class="feature-desc">Automated investment portfolio reports in PowerShell, built with identity and access management practices.</span>
-</a>
-
-<a class="feature-card" href="{{ '/projects/white-cat-eating-detector/' | relative_url }}">
-  <img src="{{ '/assets/images/white_cat_auc_gap.png' | relative_url }}" alt="Image classifiers compared on familiar vs. unseen scenes: every model scores lower on unseen scenes">
-  <span class="feature-meta">Python · Dec 2026</span>
-  <span class="feature-title">White Cat Eating Image Detection: A Comparison of Machine Learning Approaches for Camera Images</span>
-  <span class="feature-desc">Machine learning models that detect when a cat is eating from camera images.</span>
-</a>
-
-</div>
-
-<a class="more-link" href="{{ '/projects/' | relative_url }}">All projects →</a>
+{% include project-marquee.html %}
 
 ---
 

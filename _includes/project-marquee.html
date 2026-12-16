@@ -1,0 +1,39 @@
+{%- comment -%}
+  Home page "Projects" carousel. It builds itself from every file in _projects/,
+  newest first (by date), so new projects join it automatically.
+  The cards are drawn twice so the scroll can loop without a gap; the second copy
+  is hidden from screen readers and the keyboard. Speed: about 4.5 seconds per card
+  (set by --sec-per-card in style.scss).
+{%- endcomment -%}
+{% assign marquee = site.projects | sort: "date" | reverse %}
+<div class="proj-marquee" style="--count: {{ marquee.size }};">
+<div class="marquee-viewport">
+<div class="marquee-track">
+<div class="marquee-set">{% for p in marquee %}{% include project-card.html p=p %}{% endfor %}</div>
+<div class="marquee-set" aria-hidden="true" inert>{% for p in marquee %}{% include project-card.html p=p %}{% endfor %}</div>
+</div>
+</div>
+<div class="marquee-foot">
+<a class="more-link" href="{{ '/projects/' | relative_url }}">All projects →</a>
+<button class="marquee-toggle" type="button" aria-pressed="false"><i class="bi bi-pause-fill" aria-hidden="true"></i><span>Pause</span></button>
+</div>
+</div>
+<script>
+  (function () {
+    var box = document.querySelector('.proj-marquee');
+    if (!box) return;
+    var btn = box.querySelector('.marquee-toggle');
+    var icon = btn.querySelector('i'), label = btn.querySelector('span');
+    btn.addEventListener('click', function () {
+      var paused = box.classList.toggle('is-paused');
+      btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      icon.className = paused ? 'bi bi-play-fill' : 'bi bi-pause-fill';
+      label.textContent = paused ? 'Play' : 'Pause';
+    });
+    /* Phones have no hover: hold the scroll while a finger is on it, and for 3 seconds after */
+    var timer;
+    var view = box.querySelector('.marquee-viewport');
+    view.addEventListener('touchstart', function () { clearTimeout(timer); box.classList.add('is-touched'); }, { passive: true });
+    view.addEventListener('touchend', function () { timer = setTimeout(function () { box.classList.remove('is-touched'); }, 3000); }, { passive: true });
+  })();
+</script>
