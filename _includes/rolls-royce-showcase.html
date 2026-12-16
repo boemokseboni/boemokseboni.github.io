@@ -1,0 +1,272 @@
+{%- comment -%}
+  Extra section for the Rolls-Royce OSINT project page (front matter: showcase: rolls-royce-showcase.html).
+  Styles: "OSINT showcase" section of assets/css/style.scss. Data for the explorer: assets/data/rolls-royce-source-values.json
+{%- endcomment -%}
+{% assign repo = "https://github.com/boemokseboni/rolls-royce-investigation" %}
+{% assign acc = repo | append: "/blob/main/data/raw/companies_house/accounts/RRMC_accounts_" %}
+<section class="osint" id="inside-the-investigation" aria-labelledby="osint-title">
+  <h2 id="osint-title">Inside the investigation</h2>
+  <p class="osint-lede">How do you research a company that publishes almost nothing? You find every place where it is forced to publish something, collect it carefully, and check each number until you can stand behind it.</p>
+
+  <ul class="osint-stats">
+    <li><strong>4</strong><span>open sources</span></li>
+    <li><strong>22</strong><span>BMW Group reports parsed</span></li>
+    <li><strong>855</strong><span>scanned pages read by OCR</span></li>
+    <li><strong>159</strong><span>web pages saved by hand</span></li>
+    <li><strong>1,513</strong><span>values traced to their source</span></li>
+  </ul>
+
+  <h3>Four sources, four obstacles</h3>
+  <div class="osint-sources">
+    <article class="osint-src">
+      <p class="osint-src-kicker">BMW Group · annual reports</p>
+      <h4>Deliveries and production, 2003–2025</h4>
+      <p><b>Obstacle:</b> Rolls-Royce has no reports of its own; its volumes sit in BMW's two-column PDF tables, whose layout changed in 2014.</p>
+      <p><b>Method:</b> listed all 907 files on BMW's download centre from the saved pages, read text blocks with their positions, and made the parser for the old layout reproduce 120 known values exactly before trusting it.</p>
+    </article>
+    <article class="osint-src">
+      <p class="osint-src-kicker">Companies House · 28 filings</p>
+      <h4>The factory's accounts, 1998–2025</h4>
+      <p><b>Obstacle:</b> every filing is a scanned image with no text layer, so every number has to come from OCR.</p>
+      <p><b>Method:</b> downloaded through the Companies House API, OCR'd with word positions and confidence, rebuilt rows from coordinates, then checked with accounting identities (below).</p>
+    </article>
+    <article class="osint-src">
+      <p class="osint-src-kicker">Kelley Blue Book · 74 research pages</p>
+      <h4>US list price of every trim, 2005–2027</h4>
+      <p><b>Obstacle:</b> no price history is published, the data is hidden inside the page's Next.js state, and the site blocks automated access.</p>
+      <p><b>Method:</b> pages saved by hand; a checklist built from KBB's own catalogue proves no model year is missing; about 240,000 fields decoded and 4,700 location and session fields dropped.</p>
+    </article>
+    <article class="osint-src">
+      <p class="osint-src-kicker">Kelley Blue Book · 84 results pages</p>
+      <h4>Every Rolls-Royce for sale in the US, one day</h4>
+      <p><b>Obstacle:</b> a search stops after 12 pages (300 cars), but KBB reported 1,074 cars.</p>
+      <p><b>Method:</b> a tracker reads each saved page's own search and counts, flags any search that hits the cap, and splits it by model, trim, condition and year until every split is complete; 1,040 listings, de-duplicated by VIN.</p>
+    </article>
+  </div>
+
+  <h3 id="follow-one-number">Follow one number</h3>
+  <p>OCR on old scans makes small, confident mistakes. These four were caught by checks that do not need anyone to look at the page: the accounts must add up, and each year is printed twice (in its own filing and as the comparative in the next one). Pick a case to follow it from the scan to the dataset.</p>
+
+  <div class="osint-trail" data-trail>
+    <div class="osint-tabs" role="tablist" aria-label="OCR cases">
+      <button type="button" role="tab" id="tab-ocr1" aria-controls="ocr1" aria-selected="true">2009 · a “$” for a 5</button>
+      <button type="button" role="tab" id="tab-ocr2" aria-controls="ocr2" aria-selected="false">2021 · a lost revenue line</button>
+      <button type="button" role="tab" id="tab-ocr3" aria-controls="ocr3" aria-selected="false">2025 · a lost digit</button>
+      <button type="button" role="tab" id="tab-ocr4" aria-controls="ocr4" aria-selected="false">2005 · missing brackets</button>
+    </div>
+
+    <div class="osint-case" role="tabpanel" id="ocr1" aria-labelledby="tab-ocr1">
+      <a class="osint-scan lightbox-link" href="{{ '/assets/images/rolls-royce/rr_ocr_2009_profit.webp' | relative_url }}">
+        <img src="{{ '/assets/images/rolls-royce/rr_ocr_2009_profit.webp' | relative_url }}" width="1317" height="863" alt="Scanned 2009 income statement of Rolls-Royce Motor Cars Ltd; the 2008 profit for the year, 5 112, is highlighted.">
+        <span class="hint">Click to enlarge</span>
+      </a>
+      <ol class="osint-steps">
+        <li><span class="step-k">Source</span><a href="{{ acc }}2009.pdf" target="_blank" rel="noopener">2009 accounts</a>, page 8: profit for the year, 2008 column</li>
+        <li><span class="step-k">OCR read</span><code>… for the year   4,297   $112</code> <span class="osint-conf">lowest word confidence 37</span></li>
+        <li><span class="step-k">Check</span>Profit before tax 8,627 − tax 3,515 = <b>5,112</b>, but “$112” is not a number → <span class="bad">identity fails</span></li>
+        <li><span class="step-k">Fix</span>£5,112k, logged with the reason <code>OCR '$112'</code></li>
+        <li><span class="step-k">Confirmed</span>The 2008 accounts print the same year as 5,112 <span class="good">✓</span></li>
+      </ol>
+    </div>
+
+    <div class="osint-case" role="tabpanel" id="ocr2" aria-labelledby="tab-ocr2">
+      <a class="osint-scan lightbox-link" href="{{ '/assets/images/rolls-royce/rr_ocr_2021_revenue.webp' | relative_url }}">
+        <img src="{{ '/assets/images/rolls-royce/rr_ocr_2021_revenue.webp' | relative_url }}" width="1337" height="851" loading="lazy" alt="Scanned 2021 income statement; the revenue row, 769,144 and 551,114, is highlighted.">
+        <span class="hint">Click to enlarge</span>
+      </a>
+      <ol class="osint-steps">
+        <li><span class="step-k">Source</span><a href="{{ acc }}2021.pdf" target="_blank" rel="noopener">2021 accounts</a>, page 22: revenue, both columns</li>
+        <li><span class="step-k">OCR read</span>No revenue row at all: the label was lost, and the number came out as <code>169,144</code></li>
+        <li><span class="step-k">Check</span>Gross profit 87,477 + cost of sales 681,667 = <b>769,144</b> → revenue missing, <span class="bad">identity fails</span></li>
+        <li><span class="step-k">Fix</span>£769,144k (2021) and £551,114k (2020), logged as <code>label lost; OCR '169,144'</code></li>
+        <li><span class="step-k">Confirmed</span>The 2022 accounts print 2021 revenue as 769,144 <span class="good">✓</span></li>
+      </ol>
+    </div>
+
+    <div class="osint-case" role="tabpanel" id="ocr3" aria-labelledby="tab-ocr3">
+      <a class="osint-scan lightbox-link" href="{{ '/assets/images/rolls-royce/rr_ocr_2025_admin.webp' | relative_url }}">
+        <img src="{{ '/assets/images/rolls-royce/rr_ocr_2025_admin.webp' | relative_url }}" width="1285" height="829" loading="lazy" alt="Scanned 2025 income statement; administrative expenses of (113,301) are highlighted.">
+        <span class="hint">Click to enlarge</span>
+      </a>
+      <ol class="osint-steps">
+        <li><span class="step-k">Source</span><a href="{{ acc }}2025.pdf" target="_blank" rel="noopener">2025 accounts</a>, page 27: administrative expenses</li>
+        <li><span class="step-k">OCR read</span><code>Administrative expenses J5,6 (113,30) (121,821)</code>: the last digit is gone and the note number picked up a stray “J”</li>
+        <li><span class="step-k">Check</span>123,754 + 101,544 − 4,303 − 107,694 = <b>113,301</b>, not 11,330 → <span class="bad">identity fails</span></li>
+        <li><span class="step-k">Fix</span>−£113,301k, logged as <code>OCR '(113,30)'</code></li>
+        <li><span class="step-k">Confirmed</span>Newest filing, so no later comparative yet: checked by eye on the page <span class="good">✓</span></li>
+      </ol>
+    </div>
+
+    <div class="osint-case" role="tabpanel" id="ocr4" aria-labelledby="tab-ocr4">
+      <a class="osint-scan lightbox-link" href="{{ '/assets/images/rolls-royce/rr_ocr_2005_cost.webp' | relative_url }}">
+        <img src="{{ '/assets/images/rolls-royce/rr_ocr_2005_cost.webp' | relative_url }}" width="1290" height="709" loading="lazy" alt="Scanned 2005 profit and loss account; cost of sales of (76,058), printed in brackets, is highlighted.">
+        <span class="hint">Click to enlarge</span>
+      </a>
+      <ol class="osint-steps">
+        <li><span class="step-k">Source</span><a href="{{ acc }}2005.pdf" target="_blank" rel="noopener">2005 accounts</a>, page 6: cost of sales</li>
+        <li><span class="step-k">OCR read</span><code>Cost of sales 76,058 95,874</code>: the brackets that mark a negative number were not read</li>
+        <li><span class="step-k">Check</span>105,331 + 76,058 ≠ 29,273 gross profit → <span class="bad">identity fails</span>; with the sign flipped, 105,331 − 76,058 = <b>29,273</b></li>
+        <li><span class="step-k">Fix</span>−£76,058k (2005) and −£95,874k (2004), logged as <code>brackets not read by OCR</code></li>
+        <li><span class="step-k">Confirmed</span>The 2006 accounts print (76,058) for 2005 <span class="good">✓</span></li>
+      </ol>
+    </div>
+  </div>
+  <p class="osint-small">Across all 28 filings, 16 report-years failed an identity before correction. After 24 documented fixes every identity holds, and every value was then compared by eye with its scanned page.</p>
+
+  <h3 id="source-explorer">Every value has an address</h3>
+  <p>The audit trail behind the datasets: each of the 1,513 values with the document and page it was read from, whether it is the preferred value when a year is printed twice, and any correction. Companies House documents open the scanned filing.</p>
+
+  <div class="osint-explorer" data-explorer data-src="{{ '/assets/data/rolls-royce-source-values.json' | relative_url }}" data-acc="{{ acc }}">
+    <div class="ex-controls">
+      <label class="ex-search"><span class="sr-only">Search</span><input type="search" placeholder="Search a metric, model, document or note" data-q></label>
+      <label><span class="sr-only">Source</span><select data-source><option value="">All sources</option><option value="0">BMW Group reports</option><option value="1">Companies House filings</option></select></label>
+      <label><span class="sr-only">Metric</span><select data-metric><option value="">All metrics</option></select></label>
+      <label><span class="sr-only">Year</span><select data-year><option value="">All years</option></select></label>
+      <label class="ex-check"><input type="checkbox" data-fixed> Corrections only</label>
+      <label class="ex-check"><input type="checkbox" data-pref> Preferred only</label>
+    </div>
+    <p class="ex-count" aria-live="polite" data-count>Loading 1,513 values…</p>
+    <div class="ex-table-wrap">
+      <table class="ex-table">
+        <thead><tr><th>Year</th><th>Metric</th><th class="num">Value</th><th>Document</th><th class="num">Page</th><th>Note</th></tr></thead>
+        <tbody data-body></tbody>
+      </table>
+    </div>
+    <button type="button" class="ex-more" data-more hidden>Show 25 more</button>
+    <noscript><p>The explorer needs JavaScript. The same table is <a href="{{ repo }}/blob/main/data/processed/rolls_royce_source_values.csv">rolls_royce_source_values.csv</a> on GitHub.</p></noscript>
+  </div>
+
+  <h3>From the notebooks</h3>
+  <div class="osint-code">
+    <figure>
+      <figcaption><b>Reading the data a web page hides.</b> Kelley Blue Book's pages are built with Next.js: the listings sit in JSON-encoded script chunks, which are decoded and joined back into one document.</figcaption>
+{% raw %}<pre><code>def decoded(html):
+    parts = re.findall(r'self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)', html, re.S)
+    txt = "".join(json.loads(p) for p in parts)
+    nd = re.search(r'&lt;script[^&gt;]*id=["\']__NEXT_DATA__["\'][^&gt;]*&gt;(.*?)&lt;/script&gt;', html, re.S | re.I)
+    return txt + (nd.group(1) if nd else "")</code></pre>{% endraw %}
+      <a href="{{ repo }}/blob/main/notebooks/04_us_listings_kbb.ipynb" target="_blank" rel="noopener">Notebook 04 · US listings →</a>
+    </figure>
+    <figure>
+      <figcaption><b>Letting the accounts check the OCR.</b> Every report and year must satisfy the income statement's identities; any row that does not is an OCR error to look up on the page.</figcaption>
+{% raw %}<pre><code>identities = pd.DataFrame({
+    "gross_profit":      g("revenue") + g("cost_of_sales") - g("gross_profit"),
+    "operating_profit":  g("gross_profit") + g("other_operating_income")
+                         + g("administrative_expenses")
+                         + g("other_operating_expenses") - g("operating_profit"),
+    "profit_before_tax": g("operating_profit") + g("net_finance") - g("profit_before_tax"),
+    "profit_for_year":   g("profit_before_tax") + g("tax") - g("profit_for_year"),
+})
+failing = identities[(identities.fillna(1) != 0).any(axis=1)]</code></pre>{% endraw %}
+      <a href="{{ repo }}/blob/main/notebooks/02_companies_house_accounts.ipynb" target="_blank" rel="noopener">Notebook 02 · Companies House accounts →</a>
+    </figure>
+    <figure>
+      <figcaption><b>Not losing a mention to spelling.</b> The brand is printed as Rolls-Royce, Rolls Royce, Rolls - Royce or split across lines, so the search is loose, with safety nets that catch anything the main pattern misses.</figcaption>
+{% raw %}<pre><code>PATTERNS = {
+    "brand":      r"r\s?olls\s*-?\s*royce",   # Rolls-Royce, Rolls Royce, Rolls - Royce
+    "rolls_only": r"rolls",                   # safety net
+    "royce_only": r"royce",                   # safety net
+    "model":      r"\b(phantom|ghost|wraith|dawn|cullinan|spectre|black badge)\b",
+    "restated":   r"retrospectiv",            # wording used when figures are restated
+}</code></pre>{% endraw %}
+      <a href="{{ repo }}/blob/main/notebooks/01_bmw_annual_reports.ipynb" target="_blank" rel="noopener">Notebook 01 · BMW Group reports →</a>
+    </figure>
+  </div>
+
+  <h3>Collected responsibly</h3>
+  <ul class="osint-ethics">
+    <li><b>Public records shared in full:</b> the 28 Companies House filings, the FRED series and every working file built from them are in the repository.</li>
+    <li><b>Copyrighted reports linked, not copied:</b> BMW's reports stay on BMW's site; only the figures, with page references, are published.</li>
+    <li><b>Site terms respected:</b> Kelley Blue Book pages were opened by hand, not scraped, and only aggregates of at least three cars are published, with no individual listings and no KBB valuations.</li>
+    <li><b>No personal data:</b> saved pages record the visitor's town, ZIP code and IP address; every such field was found from the pages themselves and removed before anything was saved.</li>
+  </ul>
+</section>
+
+<script>
+/* Follow one number: tabs (all four cases stay visible without JavaScript) */
+(function () {
+  var trail = document.querySelector('[data-trail]');
+  if (!trail) return;
+  var tabs = Array.prototype.slice.call(trail.querySelectorAll('[role="tab"]'));
+  function show(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { show(t); });
+    t.addEventListener('keydown', function (e) {
+      var j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : null;
+      if (j === null) return;
+      e.preventDefault();
+      show(tabs[(j + tabs.length) % tabs.length], true);
+    });
+  });
+  show(tabs[0]);
+})();
+
+/* Every value has an address: filterable view of rolls_royce_source_values.csv */
+(function () {
+  var box = document.querySelector('[data-explorer]');
+  if (!box || !window.fetch) return;
+  var $ = function (s) { return box.querySelector(s); };
+  var q = $('[data-q]'), src = $('[data-source]'), met = $('[data-metric]'), yr = $('[data-year]'),
+      fixed = $('[data-fixed]'), pref = $('[data-pref]'), body = $('[data-body]'), count = $('[data-count]'), more = $('[data-more]');
+  var acc = box.getAttribute('data-acc'), D, rows = [], shown = 25;
+  var fmt = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 1 });
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  fetch(box.getAttribute('data-src')).then(function (r) { return r.json(); }).then(function (data) {
+    D = data;
+    D.metrics.forEach(function (m, i) { met.add(new Option(m, i)); });
+    var years = {};
+    D.rows.forEach(function (r) { years[r[3]] = 1; });
+    Object.keys(years).sort().reverse().forEach(function (y) { yr.add(new Option(y, y)); });
+    D.rows.forEach(function (r) {
+      r.text = [D.metrics[r[1]], r[2], D.docs[r[6]], r[11] >= 0 ? D.notes[r[11]] : '', r[3]].join(' ').toLowerCase();
+    });
+    /* newest year first; within a year, the factory's accounts before BMW's volumes */
+    D.rows.sort(function (a, b) { return b[3] - a[3] || b[0] - a[0] || a[1] - b[1] || b[7] - a[7]; });
+    [q, src, met, yr, fixed, pref].forEach(function (el) { el.addEventListener('input', update); el.addEventListener('change', update); });
+    more.addEventListener('click', function () { shown += 25; draw(); });
+    update();
+  }).catch(function () {
+    count.innerHTML = 'The table could not load here. It is <a href="https://github.com/boemokseboni/rolls-royce-investigation/blob/main/data/processed/rolls_royce_source_values.csv">on GitHub</a>.';
+  });
+
+  function update() {
+    var words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+    rows = D.rows.filter(function (r) {
+      if (src.value !== '' && r[0] !== +src.value) return false;
+      if (met.value !== '' && r[1] !== +met.value) return false;
+      if (yr.value !== '' && r[3] !== +yr.value) return false;
+      if (pref.checked && !r[9]) return false;
+      if (fixed.checked && !(r[11] >= 0 && /corrected|clean-up|read .* as/i.test(D.notes[r[11]]))) return false;
+      return words.every(function (w) { return r.text.indexOf(w) >= 0; });
+    });
+    shown = 25;
+    draw();
+  }
+
+  function draw() {
+    var html = rows.slice(0, shown).map(function (r) {
+      var unit = D.units[r[5]], v = r[4];
+      var val = unit === '£000' ? (v < 0 ? '−£' : '£') + fmt.format(Math.abs(v)) + 'k' : fmt.format(v) + (unit === 'cars' ? ' cars' : '');
+      var doc = esc(D.docs[r[6]]);
+      if (r[0] === 1) doc = '<a href="' + acc + r[7] + '.pdf" target="_blank" rel="noopener">' + doc + '</a>';
+      var note = r[11] >= 0 ? esc(D.notes[r[11]]) : '';
+      return '<tr><td>' + r[3] + '</td><td>' + esc(D.metrics[r[1]]) + (r[2] ? ' <span class="ex-model">· ' + esc(r[2]) + '</span>' : '') +
+        (r[9] ? ' <span class="ex-pref" title="Preferred value for this year">preferred</span>' : '') + '</td><td class="num">' + val +
+        '</td><td class="ex-doc">' + doc + '</td><td class="num">' + (r[8] === null ? '' : r[8]) + '</td><td class="ex-note">' + note + '</td></tr>';
+    }).join('');
+    body.innerHTML = html || '<tr><td colspan="6">No values match.</td></tr>';
+    count.textContent = 'Showing ' + Math.min(shown, rows.length).toLocaleString('en-GB') + ' of ' + rows.length.toLocaleString('en-GB') +
+      (rows.length === D.rows.length ? ' values' : ' matching values (1,513 in all)');
+    more.hidden = rows.length <= shown;
+  }
+})();
+</script>

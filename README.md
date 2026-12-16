@@ -56,6 +56,7 @@ boemokseboni.github.io/
 - [portfolio-automation](https://github.com/boemokseboni/portfolio-automation): automated portfolio reports in PowerShell, built with IAM practices
 - [white-cat-eating-detector](https://github.com/boemokseboni/white-cat-eating-detector): image classification code and results
 - [vocabulary-crossword](https://github.com/boemokseboni/vocabulary-crossword): crossword game, word bank and analysis code in R
+- [rolls-royce-investigation](https://github.com/boemokseboni/rolls-royce-investigation): OSINT investigation of Rolls-Royce Motor Cars, with notebooks, source filings and datasets (its project page also uses `_includes/rolls-royce-showcase.html` and `assets/data/rolls-royce-source-values.json`)
 
 `portfolio-reports.html` and `portfolio-reports-privacy.html` are the public home and privacy pages for the Portfolio Automation project's Google OAuth app.
 

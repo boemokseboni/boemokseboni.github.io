@@ -28,6 +28,8 @@ layout: default
   </div>
 </article>
 
+{% if page.showcase %}{% include {{ page.showcase }} %}{% endif %}
+
 <section class="dash-more" aria-labelledby="more-projects">
   <h2 id="more-projects">More projects</h2>
   <div class="pgrid pgrid-compact">
