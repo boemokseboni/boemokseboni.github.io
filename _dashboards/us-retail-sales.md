@@ -4,6 +4,7 @@ description: "U.S. retail sales from the COVID shock to today, and the lasting m
 order: 4
 group: dashboards
 kind: "Graduate · Data Visualization"
+when: "Mar 2026"
 data: "U.S. retail sales and e-commerce share of sales, FRED (2019–2026)"
 view: "U_S_RetailTheDisruptionIsOvertheStructuralShiftIsNot/USRetailSalesTrends"
 height: 820

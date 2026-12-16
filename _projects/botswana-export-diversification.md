@@ -23,8 +23,8 @@ old_id: botswana-exports
 <ul>
   <li>Collected 24 years (2000–2023) of Botswana trade data from the UN Comtrade API using Python: 98 product categories, 2,352 product-year observations</li>
   <li>Engineered lag, growth, trend, volatility, and trade-position features, with a chronological train/validation split to prevent data leakage</li>
-  <li>Trained and compared eight models in SAS Viya: linear, stepwise, and LASSO regression, decision tree, random forest, gradient boosting, neural network, and SVM (best validation R² = 0.81)</li>
-  <li>Tested the forecasts against official Statistics Botswana 2024–2025 figures that the models never saw</li>
+  <li>Trained and compared eight models in SAS Viya: linear, stepwise, and LASSO regression, decision tree, random forest, gradient boosting, neural network, and SVM (SVM had the best validation R² = 0.81)</li>
+  <li>Tested the forecasts against official Statistics Botswana 2024–2025 figures that the models never saw: LASSO was far more accurate in the real world (2.97% error on total exports vs. SVM's 37.69%), and the results identified two investable diversification clusters for Botswana</li>
 </ul>
 
 <ul class="tags">

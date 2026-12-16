@@ -37,7 +37,7 @@ old_id: vocabulary-crossword
 
 <div class="proj-links">
   <a class="project-link" href="{{ '/crossword/' | relative_url }}" target="_blank" rel="noopener">🎮 Play the Game</a>
-  <a class="project-link" href="https://github.com/boemokseboni/vocabulary-crossword/blob/main/DSS%20665%20Final%20Project%20Report%20-%20Seboni.pdf" target="_blank" rel="noopener">📄 Report (PDF)</a>
+  <a class="project-link" href="{{ '/vocabulary-crossword/Vocabulary_Crossword_Report_Seboni.pdf' | relative_url }}" target="_blank" rel="noopener">📄 Report (PDF)</a>
   <a class="project-link" href="https://github.com/boemokseboni/vocabulary-crossword" target="_blank" rel="noopener">💻 R Code (GitHub)</a>
 </div>
 
