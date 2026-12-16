@@ -12,6 +12,7 @@ topics:
 - Business & Economics
 - Machine Learning
 - Statistics & Forecasting
+- Data Collection & OSINT
 image: /assets/images/botswana_export_mix.png
 image_alt: 'Stacked bar chart of Botswana''s annual exports, 2000–2023: diamonds and precious stones made up 64–91% of the total every year.'
 summary: 'Forecasting which non-diamond exports could diversify Botswana''s economy.'

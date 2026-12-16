@@ -11,6 +11,7 @@ tools:
 topics:
 - Business & Economics
 - Statistics & Forecasting
+- Data Collection & OSINT
 image: /assets/images/diamond_price_gap.png
 image_alt: 'Median listing price by carat band, natural vs. lab-grown diamonds: the natural premium grows from 1.9 times to 8.1 times as carat size increases.'
 summary: 'A statistical study of how origin and production method affect diamond prices.'

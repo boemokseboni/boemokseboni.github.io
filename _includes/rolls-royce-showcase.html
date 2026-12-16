@@ -33,7 +33,7 @@
     <article class="osint-src">
       <p class="osint-src-kicker">Kelley Blue Book · 74 research pages</p>
       <h4>US list price of every trim, 2005–2027</h4>
-      <p><b>Obstacle:</b> no price history is published, the data is hidden inside the page's Next.js state, and the site blocks automated access.</p>
+      <p><b>Obstacle:</b> no price history is published, the data is embedded in the page's Next.js state, and the site's terms don't allow automated collection.</p>
       <p><b>Method:</b> pages saved by hand; a checklist built from KBB's own catalogue proves no model year is missing; about 240,000 fields decoded and 4,700 location and session fields dropped.</p>
     </article>
     <article class="osint-src">
@@ -139,7 +139,7 @@
   <h3>From the notebooks</h3>
   <div class="osint-code">
     <figure>
-      <figcaption><b>Reading the data a web page hides.</b> Kelley Blue Book's pages are built with Next.js: the listings sit in JSON-encoded script chunks, which are decoded and joined back into one document.</figcaption>
+      <figcaption><b>Reading the data embedded in a web page.</b> Kelley Blue Book's pages are built with Next.js: the listings sit in JSON-encoded script chunks, which are decoded and joined back into one document.</figcaption>
 {% raw %}<pre><code>def decoded(html):
     parts = re.findall(r'self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)', html, re.S)
     txt = "".join(json.loads(p) for p in parts)

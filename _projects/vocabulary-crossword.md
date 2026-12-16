@@ -10,6 +10,7 @@ tools:
 - Shiny
 topics:
 - Statistics & Forecasting
+- Data Collection & OSINT
 image: /assets/images/vocab_crossword_solved.png
 image_alt: A solved Medium-level crossword in the Shiny app, with the solving time and the Learn the words panel showing each answer's meaning, example and origin.
 summary: 'A vocabulary crossword game built in R and Shiny, from word data to playable app.'

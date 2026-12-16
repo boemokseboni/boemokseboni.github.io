@@ -1,15 +1,15 @@
 ---
-title: 'Rolls-Royce OSINT Investigation: Rebuilding a Private Carmaker from Public Records'
+title: 'Rolls-Royce OSINT: Rebuilding a Private Carmaker from Public Records'
 description: 'An open-source investigation that rebuilds Rolls-Royce volumes, factory prices and US prices from public filings and web pages.'
-date: 2026-11-18
+date: 2026-12-16
 type: personal
-status: in-progress
-status_note: Data collected · analysis next
-meta: Python · Nov 2026
+status: complete
+status_note: 'Phase 1 complete: data collection'
+meta: Python · Data collected Nov 2026
 tools:
 - Python
 topics:
-- OSINT & Data Collection
+- Data Collection & OSINT
 - Business & Economics
 image: /assets/images/rolls_royce_price_per_car.png
 image_alt: 'Stacked bar chart of Rolls-Royce factory revenue per car built, 2003–2025: from £184k in 2003 it falls to £92k in 2015, then rises to £168k plus a £17.5k brand royalty, £186k in total, in 2025.'
@@ -27,7 +27,7 @@ card_tags:
 <ul>
   <li>Found and parsed 22 BMW Group reports (2006–2025) for every Rolls-Royce delivery and production figure; every table was checked against its own printed total</li>
   <li>Downloaded 28 annual accounts through the Companies House API and OCR'd 855 scanned pages, then found the OCR errors with accounting identities and the next year's comparative figures and fixed 24 values by hand, each with its reason</li>
-  <li>Rebuilt the US list price of all 148 trims (model years 2005–2027) from the data hidden inside Kelley Blue Book's pages, and took a one-day snapshot of 1,040 cars for sale by working around a 300-result search cap</li>
+  <li>Rebuilt the US list price of all 148 trims (model years 2005–2027) from the data embedded in Kelley Blue Book's pages, and took a one-day snapshot of 1,040 cars for sale, splitting each search into smaller ones so every result set stayed under the site's 300-car limit</li>
   <li>Published 12 datasets and an audit trail of 1,513 values, each tied to the document and page it came from, without republishing anything the sources' terms or privacy rule out</li>
 </ul>
 

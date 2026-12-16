@@ -99,6 +99,12 @@ permalink: /resume/
     <li>Transfer learning performed best (F1 = 0.87, ROC-AUC = 0.90), but on unseen scenes no model beat a simple baseline, showing that a deployed system needs training images from its own camera.</li>
   </ul>
 
+  <div class="cv-row"><span><b><a href="{{ '/projects/rolls-royce-osint/' | relative_url }}">Rolls-Royce Motor Cars OSINT Investigation</a></b> – Open-Source Research & Data Collection</span><span class="cv-date">Nov 2026</span></div>
+  <ul>
+    <li>Rebuilt Rolls-Royce Motor Cars' volumes, factory prices and US list prices from public sources only: parsed 22 BMW Group annual reports, OCR'd 855 scanned pages from 28 Companies House filings, and reconstructed the US list price of 148 trims (2005–2027).</li>
+    <li>Verified every value with accounting identities and cross-year comparisons, documented 24 OCR corrections, and published 12 datasets with an audit trail tracing 1,513 values to their source document and page.</li>
+  </ul>
+
   <div class="cv-row"><span><b><a href="{{ '/projects/botswana-export-diversification/' | relative_url }}">Botswana Export Diversification Analysis</a></b> – Predictive Modeling & Economic Analysis</span><span class="cv-date">Aug 2026</span></div>
   <ul>
     <li>Built a multi-model forecasting framework in Python & SAS using 24 years of UN Comtrade data (98 product categories, 2,352 observations from 2000–2023) to evaluate long-term export momentum and concentration risk, training eight predictive models (including LASSO, SVM, and neural networks) to quantify credible non-diamond export growth opportunities in Botswana.</li>

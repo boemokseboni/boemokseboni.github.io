@@ -2,7 +2,7 @@
 <a class="pcard" href="{{ include.p.url | relative_url }}" data-type="{{ include.p.type }}" data-status="{{ include.p.status }}" data-topics="{{ include.p.topics | join: '|' }}">
   <span class="pcard-thumb">
     <img src="{{ include.p.image | relative_url }}" alt="" loading="lazy">
-    {% if include.p.status == 'in-progress' %}<span class="pcard-badge">In progress{% if include.p.status_note %} · {{ include.p.status_note }}{% endif %}</span>{% endif %}
+    {% if include.p.status == 'in-progress' %}<span class="pcard-badge">In progress{% if include.p.status_note %} · {{ include.p.status_note }}{% endif %}</span>{% elsif include.p.status_note %}<span class="pcard-badge">{{ include.p.status_note }}</span>{% endif %}
   </span>
   <span class="pcard-body">
     <span class="dash-kicker">{% if include.p.type == 'personal' %}Personal{% else %}Academic{% endif %} · {{ include.p.meta }}</span>

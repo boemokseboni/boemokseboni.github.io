@@ -12,6 +12,7 @@ topics:
 - Finance & Investing
 - Business & Economics
 - Statistics & Forecasting
+- Data Collection & OSINT
 image: /assets/images/kohls_forecast_vs_actual.png
 image_alt: 'Chart comparing the model''s forecasts of Kohl''s quarterly revenue with the reported results: Q2 FY2026 forecast $3.36 billion, actual $3.52 billion; Q3 FY2026 forecast $3.45 billion, actual $3.64 billion; both actuals fall inside the 80% forecast ranges.'
 summary: 'A strategic research report on Kohl''s turnaround, benchmarked against four retail rivals.'
