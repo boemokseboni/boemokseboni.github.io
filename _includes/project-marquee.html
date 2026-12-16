@@ -2,7 +2,7 @@
   Home page "Projects" carousel. It builds itself from every file in _projects/,
   newest first (by date), so new projects join it automatically.
   The cards are drawn twice so the scroll can loop without a gap; the second copy
-  is hidden from screen readers and the keyboard. Speed: about 4.5 seconds per card
+  is hidden from screen readers and the keyboard. Speed: about 7 seconds per card
   (set by --sec-per-card in style.scss).
 {%- endcomment -%}
 {% assign marquee = site.projects | sort: "date" | reverse %}
